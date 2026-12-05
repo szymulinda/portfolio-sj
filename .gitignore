@@ -43,3 +43,13 @@ next-env.d.ts
 
 # local audits
 .lighthouse/
+
+# SEO plugin reports (keep local)
+seo-cluster-strony-budowlane/
+*-audit/
+seo-competitor-pages-*/
+seo-content-brief-*/
+
+# local tooling / screenshots
+.impeccable/
+.tmp-screenshots/

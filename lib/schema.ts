@@ -103,6 +103,70 @@ export function breadcrumbList(path: string, name: string): JsonLd {
   };
 }
 
+export function blogBreadcrumbList(slug: string, title: string): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Strona główna",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: `${SITE_URL}/blog/${slug}`,
+      },
+    ],
+  };
+}
+
+export function articleJsonLd({
+  slug,
+  title,
+  description,
+  publishedAt,
+}: {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+}): JsonLd {
+  const url = `${SITE_URL}/blog/${slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    datePublished: publishedAt,
+    dateModified: publishedAt,
+    inLanguage: "pl-PL",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    author: {
+      "@id": PERSON_ID,
+      "@type": "Person",
+      name: "Szymon Jurkun",
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Szymon Jurkun",
+      url: SITE_URL,
+    },
+  };
+}
+
 export function serviceOffers(): JsonLd {
   return {
     "@context": "https://schema.org",

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^[+\d\s()-]{7,20}$/;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_HITS = 3;
 
@@ -53,21 +54,78 @@ export async function POST(request: Request) {
     );
   }
 
+  const formType = asString(body.formType);
   const name = asString(body.name);
-  const email = asString(body.email);
-  const message = asString(body.message);
 
   if (name.length < 2 || name.length > 100) {
     return NextResponse.json({ error: "Podaj imię (2-100 znaków)." }, { status: 400 });
   }
-  if (!EMAIL_PATTERN.test(email) || email.length > 254) {
-    return NextResponse.json({ error: "Podaj poprawny adres e-mail." }, { status: 400 });
-  }
-  if (message.length < 20 || message.length > 5000) {
-    return NextResponse.json(
-      { error: "Wiadomość musi mieć od 20 do 5000 znaków." },
-      { status: 400 }
-    );
+
+  let subject = `Zapytanie ze strony: ${name}`;
+  let textLines: string[] = [];
+  let replyTo: string | undefined;
+
+  if (formType === "budowlane") {
+    const phone = asString(body.phone);
+    const firmName = asString(body.firmName);
+    const city = asString(body.city);
+    const trade = asString(body.trade);
+    const consent = body.consent === true || body.consent === "true";
+
+    if (!PHONE_PATTERN.test(phone)) {
+      return NextResponse.json({ error: "Podaj poprawny numer telefonu." }, { status: 400 });
+    }
+    if (firmName.length < 2 || firmName.length > 120) {
+      return NextResponse.json({ error: "Podaj nazwę firmy." }, { status: 400 });
+    }
+    if (city.length < 2 || city.length > 80) {
+      return NextResponse.json({ error: "Podaj miasto." }, { status: 400 });
+    }
+    if (trade.length < 5 || trade.length > 2000) {
+      return NextResponse.json(
+        { error: "Opisz krótko, czym się zajmujesz (min. 5 znaków)." },
+        { status: 400 }
+      );
+    }
+    if (!consent) {
+      return NextResponse.json(
+        { error: "Zaznacz zgodę na kontakt w celu odpowiedzi." },
+        { status: 400 }
+      );
+    }
+
+    subject = `Budowlane - sprawdzenie Google: ${firmName}`;
+    textLines = [
+      `Imię: ${name}`,
+      `Telefon: ${phone}`,
+      `Firma: ${firmName}`,
+      `Miasto: ${city}`,
+      `Czym się zajmuje: ${trade}`,
+      `Źródło: /strony-dla-firm-budowlanych`,
+      `Czas: ${new Date().toISOString()}`,
+    ];
+  } else {
+    const email = asString(body.email);
+    const message = asString(body.message);
+
+    if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+      return NextResponse.json({ error: "Podaj poprawny adres e-mail." }, { status: 400 });
+    }
+    if (message.length < 20 || message.length > 5000) {
+      return NextResponse.json(
+        { error: "Wiadomość musi mieć od 20 do 5000 znaków." },
+        { status: 400 }
+      );
+    }
+
+    replyTo = email;
+    textLines = [
+      `Imię: ${name}`,
+      `E-mail: ${email}`,
+      `Czas: ${new Date().toISOString()}`,
+      "",
+      message,
+    ];
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -76,22 +134,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Wysyłka jest chwilowo niedostępna." }, { status: 500 });
   }
 
-  const sentAt = new Date().toISOString();
   const resend = new Resend(apiKey);
 
   try {
     const result = await resend.emails.send({
-      from: 'Formularz <formularz@szymonjurkun.pl>',
+      from: "Formularz <formularz@szymonjurkun.pl>",
       to,
-      replyTo: email,
-      subject: `Zapytanie ze strony: ${name}`,
-      text: [
-        `Imię: ${name}`,
-        `E-mail: ${email}`,
-        `Czas: ${sentAt}`,
-        "",
-        message,
-      ].join("\n"),
+      ...(replyTo ? { replyTo } : {}),
+      subject,
+      text: textLines.join("\n"),
     });
 
     if (result.error) {

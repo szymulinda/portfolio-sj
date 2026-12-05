@@ -28,6 +28,13 @@ export default function OfferSection() {
           automatyzacje.
         </p>
         <p>
+          Dla firm budowlanych i remontowych:{" "}
+          <InlineLink href="/strony-dla-firm-budowlanych">
+            strony, które zbierają klientów z Google
+          </InlineLink>
+          .
+        </p>
+        <p>
           Szczegóły stawek: <InlineLink href="/cennik">pełny cennik</InlineLink>.
         </p>
       </div>

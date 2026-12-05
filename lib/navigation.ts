@@ -2,11 +2,16 @@ export const mainNav = [
   { href: "/tworzenie-stron-www-opole", label: "Usługi" },
   { href: "/portfolio", label: "Projekty" },
   { href: "/cennik", label: "Cennik" },
+  { href: "/blog", label: "Blog" },
   { href: "/kontakt", label: "Kontakt" },
 ] as const;
 
 export const footerNav = [
   ...mainNav,
+  {
+    href: "/strony-dla-firm-budowlanych",
+    label: "Strony dla firm budowlanych",
+  },
   { href: "/aplikacje-webowe", label: "Aplikacje webowe" },
   { href: "/o-mnie", label: "O mnie" },
   { href: "/opieka-techniczna", label: "Opieka techniczna" },
@@ -15,6 +20,11 @@ export const footerNav = [
 
 export const sitemapRoutes = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
+  {
+    path: "/strony-dla-firm-budowlanych",
+    priority: 0.95,
+    changeFrequency: "monthly" as const,
+  },
   {
     path: "/tworzenie-stron-www-opole",
     priority: 0.9,
@@ -39,6 +49,11 @@ export const sitemapRoutes = [
     path: "/portfolio",
     priority: 0.8,
     changeFrequency: "monthly" as const,
+  },
+  {
+    path: "/blog",
+    priority: 0.8,
+    changeFrequency: "weekly" as const,
   },
   {
     path: "/o-mnie",
