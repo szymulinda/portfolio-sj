@@ -68,47 +68,91 @@ function writeTradeToUrl(trade: string) {
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
-export function BudowlaneFormProvider({ children }: { children: ReactNode }) {
+type ProviderProps = {
+  children: ReactNode;
+  /** When false, selection does not touch the URL (blog embeds). Default true. */
+  syncUrl?: boolean;
+  /** Overrides Umami `miejsce` (blog-srodek / blog-koniec / blog-lista). */
+  analyticsPlace?: string;
+  analyticsSlug?: string;
+};
+
+export function BudowlaneFormProvider({
+  children,
+  syncUrl = true,
+  analyticsPlace,
+  analyticsSlug,
+}: ProviderProps) {
   const [step, setStep] = useState<FormStep>(1);
   const [trade, setTrade] = useState("");
   const [tradeOther, setTradeOther] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const stepRef = useRef<FormStep>(1);
+  const syncUrlRef = useRef(syncUrl);
+  const analyticsPlaceRef = useRef(analyticsPlace);
+  const analyticsSlugRef = useRef(analyticsSlug);
+  syncUrlRef.current = syncUrl;
+  analyticsPlaceRef.current = analyticsPlace;
+  analyticsSlugRef.current = analyticsSlug;
 
   useEffect(() => {
     stepRef.current = step;
   }, [step]);
 
   useEffect(() => {
-    const fromUrl = readTradeFromUrl();
-    if (fromUrl) {
-      setTrade(fromUrl.trade);
-      setStep(fromUrl.step);
-      stepRef.current = fromUrl.step;
+    if (syncUrl) {
+      const fromUrl = readTradeFromUrl();
+      if (fromUrl) {
+        setTrade(fromUrl.trade);
+        setStep(fromUrl.step);
+        stepRef.current = fromUrl.step;
+      }
     }
     setHydrated(true);
+  }, [syncUrl]);
+
+  const trackProps = useCallback(() => {
+    const miejsce = analyticsPlaceRef.current;
+    const slug = analyticsSlugRef.current;
+    if (!miejsce && !slug) return undefined;
+    return {
+      ...(miejsce ? { miejsce } : {}),
+      ...(slug ? { slug } : {}),
+    };
   }, []);
 
-  const goToStep = useCallback((next: FormStep) => {
-    const prev = stepRef.current;
-    if (next > prev) {
-      if (next === 2) trackBudowlane("formularz-krok-2");
-      if (next === 3) trackBudowlane("formularz-krok-3");
-    }
-    stepRef.current = next;
-    setStep(next);
-  }, []);
+  const goToStep = useCallback(
+    (next: FormStep) => {
+      const prev = stepRef.current;
+      if (next > prev) {
+        const props = trackProps();
+        if (next === 2) trackBudowlane("formularz-krok-2", props);
+        if (next === 3) trackBudowlane("formularz-krok-3", props);
+      }
+      stepRef.current = next;
+      setStep(next);
+    },
+    [trackProps]
+  );
 
   const selectTrade = useCallback(
     (value: string, source: "hero" | "sekcja") => {
       setTrade(value);
-      writeTradeToUrl(value);
-      trackBudowlane("formularz-start", { miejsce: source });
+      if (syncUrlRef.current) writeTradeToUrl(value);
+
+      const place = analyticsPlaceRef.current ?? source;
+      const slug = analyticsSlugRef.current;
+      const branza = TRADE_TO_SLUG[value as Trade];
+      trackBudowlane("formularz-start", {
+        miejsce: place,
+        ...(slug ? { slug } : {}),
+        ...(branza ? { branza } : {}),
+      });
 
       if (value === "Inne") {
         stepRef.current = 1;
         setStep(1);
-        if (source === "hero") {
+        if (source === "hero" && syncUrlRef.current) {
           requestAnimationFrame(() => {
             document.getElementById("formularz")?.scrollIntoView({ behavior: "smooth" });
           });
@@ -116,16 +160,18 @@ export function BudowlaneFormProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (stepRef.current < 2) trackBudowlane("formularz-krok-2");
+      if (stepRef.current < 2) {
+        trackBudowlane("formularz-krok-2", trackProps());
+      }
       stepRef.current = 2;
       setStep(2);
-      if (source === "hero") {
+      if (source === "hero" && syncUrlRef.current) {
         requestAnimationFrame(() => {
           document.getElementById("formularz")?.scrollIntoView({ behavior: "smooth" });
         });
       }
     },
-    []
+    [trackProps]
   );
 
   const value = useMemo(

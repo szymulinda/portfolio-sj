@@ -71,7 +71,17 @@ export async function POST(request: Request) {
     const city = asString(body.city);
     const trade = asString(body.trade);
     const hasWebsite = asString(body.hasWebsite);
+    const zrodloRaw = asString(body.zrodlo);
+    const articleSlug = asString(body.slug);
     const consent = body.consent === true || body.consent === "true";
+
+    const allowedZrodlo = new Set([
+      "landing",
+      "blog-srodek",
+      "blog-koniec",
+      "blog-lista",
+    ]);
+    const zrodlo = allowedZrodlo.has(zrodloRaw) ? zrodloRaw : "landing";
 
     if (!PHONE_PATTERN.test(phone)) {
       return NextResponse.json({ error: "Podaj poprawny numer telefonu." }, { status: 400 });
@@ -91,6 +101,9 @@ export async function POST(request: Request) {
     if (hasWebsite && hasWebsite.length > 40) {
       return NextResponse.json({ error: "Niepoprawna wartość hasWebsite." }, { status: 400 });
     }
+    if (articleSlug.length > 120) {
+      return NextResponse.json({ error: "Niepoprawny slug." }, { status: 400 });
+    }
     if (!consent) {
       return NextResponse.json(
         { error: "Zaznacz zgodę na kontakt w celu odpowiedzi." },
@@ -99,6 +112,12 @@ export async function POST(request: Request) {
     }
 
     const firmLabel = firmName || "bez nazwy firmy";
+    const zrodloLabel =
+      zrodlo === "landing"
+        ? "landing (/strony-dla-firm-budowlanych)"
+        : articleSlug
+          ? `${zrodlo} · ${articleSlug}`
+          : zrodlo;
     subject = `Budowlane - sprawdzenie Google: ${firmLabel}`;
     textLines = [
       `Imię: ${name}`,
@@ -107,7 +126,7 @@ export async function POST(request: Request) {
       `Miasto: ${city}`,
       `Czym się zajmuje: ${trade}`,
       `Ma stronę: ${hasWebsite || "-"}`,
-      `Źródło: /strony-dla-firm-budowlanych`,
+      `Źródło: ${zrodloLabel}`,
       `Czas: ${new Date().toISOString()}`,
     ];
   } else {

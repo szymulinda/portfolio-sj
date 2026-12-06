@@ -14,6 +14,12 @@ type Status = "idle" | "sending" | "success" | "error";
 
 const WEBSITE_OPTIONS = ["Tak", "Mam starą", "Nie mam"] as const;
 
+export type BudowlaneFormZrodlo =
+  | "landing"
+  | "blog-srodek"
+  | "blog-koniec"
+  | "blog-lista";
+
 type FieldErrors = {
   trade?: string;
   tradeOther?: string;
@@ -24,7 +30,18 @@ type FieldErrors = {
   consent?: string;
 };
 
-export default function BudowlaneContactForm() {
+type BudowlaneContactFormProps = {
+  zrodlo?: BudowlaneFormZrodlo;
+  slug?: string;
+  /** Tighter layout inside blog CTA cards. */
+  embedded?: boolean;
+};
+
+export default function BudowlaneContactForm({
+  zrodlo = "landing",
+  slug,
+  embedded = false,
+}: BudowlaneContactFormProps = {}) {
   const formId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const {
@@ -117,12 +134,19 @@ export default function BudowlaneContactForm() {
           hasWebsite,
           consent: true,
           company: honeypot,
+          zrodlo,
+          ...(slug ? { slug } : {}),
         }),
       });
 
       if (response.ok) {
         setStatus("success");
-        trackBudowlane("formularz-wyslany");
+        trackBudowlane(
+          "formularz-wyslany",
+          zrodlo === "landing"
+            ? undefined
+            : { miejsce: zrodlo, ...(slug ? { slug } : {}) }
+        );
         return;
       }
 
@@ -170,10 +194,18 @@ export default function BudowlaneContactForm() {
 
   const showNext = (step === 1 && trade === "Inne") || step === 2;
 
+  const tileGridClass = embedded
+    ? "budowlane-tiles budowlane-tiles--hero"
+    : "budowlane-tiles";
+  const tileClass = (selected: boolean) =>
+    embedded
+      ? `budowlane-tile budowlane-tile--hero ${selected ? "is-selected" : ""}`
+      : `budowlane-tile ${selected ? "is-selected" : ""}`;
+
   return (
     <form
       onSubmit={onSubmit}
-      className="budowlane-form relative mt-8 max-w-2xl"
+      className={`budowlane-form relative max-w-2xl${embedded ? " budowlane-form--embedded" : " mt-8"}`}
       noValidate
     >
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
@@ -211,7 +243,7 @@ export default function BudowlaneContactForm() {
         <fieldset className="mt-6 border-0 p-0">
           <legend className="sr-only">Wybierz branżę</legend>
           <div
-            className="budowlane-tiles"
+            className={tileGridClass}
             role="radiogroup"
             aria-label="Czym się zajmujesz"
             aria-describedby={errors.trade ? tradeErrorId : undefined}
@@ -222,7 +254,7 @@ export default function BudowlaneContactForm() {
                 type="button"
                 role="radio"
                 aria-checked={trade === option}
-                className={`budowlane-tile ${trade === option ? "is-selected" : ""}`}
+                className={tileClass(trade === option)}
                 onClick={() => {
                   setErrors((prev) => ({
                     ...prev,

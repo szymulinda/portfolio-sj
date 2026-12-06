@@ -2656,6 +2656,32 @@ html.budowlane-sticky-top-active #formularz {
   margin: 40px 0;
 }
 
+.blog-cta .budowlane-form--embedded {
+  margin-top: 12px;
+}
+
+.blog-cta .budowlane-form-progress__label,
+.blog-cta .budowlane-form-step-title,
+.blog-cta .budowlane-form-success .lead,
+.blog-cta .body-copy {
+  color: var(--bud-dark-text);
+}
+
+.blog-cta .budowlane-form-field .label,
+.blog-cta .budowlane-form-fields .label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #e8e2d4;
+  opacity: 1;
+}
+
+.blog-cta .budowlane-consent a {
+  color: #f4f0e6;
+}
+
 .blog-cta__phone {
   display: inline-flex;
   align-items: center;

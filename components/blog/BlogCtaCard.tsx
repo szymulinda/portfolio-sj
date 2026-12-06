@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { BLOG_TRADES, budowlaneFormUrl } from "@/lib/blog/trades";
+import BudowlaneContactForm, {
+  type BudowlaneFormZrodlo,
+} from "@/components/BudowlaneContactForm";
+import { BudowlaneFormProvider } from "@/components/budowlane/BudowlaneFormContext";
 import { PHONE_TEL } from "@/lib/pages/strony-budowlane";
 import { trackBudowlane } from "@/lib/budowlane-analytics";
 
-type Place = "blog-srodek" | "blog-koniec" | "blog-lista";
+type Place = Exclude<BudowlaneFormZrodlo, "landing">;
 
 export default function BlogCtaCard({
   place,
@@ -14,46 +16,25 @@ export default function BlogCtaCard({
   place: Place;
   slug?: string;
 }) {
+  const isAnchor = place === "blog-koniec" || place === "blog-lista";
+
   return (
-    <aside className="blog-cta budowlane-hero-card" aria-label="Bezpłatne sprawdzenie">
+    <aside
+      id={isAnchor ? "formularz" : undefined}
+      className={`blog-cta budowlane-hero-card${isAnchor ? " scroll-mt-[5.5rem]" : ""}`}
+      aria-label="Bezpłatne sprawdzenie"
+    >
       <h2 className="budowlane-hero-card__title">
         Bezpłatne sprawdzenie Twojej firmy w Google
       </h2>
 
-      <div className="budowlane-hero-card__progress" aria-label="Krok 1 z 3">
-        <span className="budowlane-hero-card__progress-label">Krok 1 z 3</span>
-        <div className="budowlane-hero-card__segments" aria-hidden>
-          <span className="is-active" />
-          <span />
-          <span />
-        </div>
-      </div>
-
-      <p className="budowlane-hero-card__question">Czym się zajmujesz?</p>
-
-      <div
-        className="budowlane-tiles budowlane-tiles--hero"
-        role="list"
-        aria-label="Wybierz branżę"
+      <BudowlaneFormProvider
+        syncUrl={false}
+        analyticsPlace={place}
+        analyticsSlug={slug}
       >
-        {BLOG_TRADES.map((trade) => (
-          <Link
-            key={trade.slug}
-            href={budowlaneFormUrl(trade.slug)}
-            role="listitem"
-            className="budowlane-tile budowlane-tile--hero"
-            onClick={() =>
-              trackBudowlane("formularz-start", {
-                miejsce: place,
-                ...(slug ? { slug } : {}),
-                branza: trade.slug,
-              })
-            }
-          >
-            {trade.label}
-          </Link>
-        ))}
-      </div>
+        <BudowlaneContactForm zrodlo={place} slug={slug} embedded />
+      </BudowlaneFormProvider>
 
       <a
         href={`tel:${PHONE_TEL}`}

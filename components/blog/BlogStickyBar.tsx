@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { fraunces } from "@/lib/fonts";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/pages/strony-budowlane";
@@ -10,6 +10,14 @@ import { trackBudowlane } from "@/lib/budowlane-analytics";
 export default function BlogStickyBar() {
   const [visible, setVisible] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+
+  function scrollToForm(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    document.getElementById("formularz")?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,13 +83,14 @@ export default function BlogStickyBar() {
             </svg>
             <span className="budowlane-sticky-top__call-label">Zadzwoń</span>
           </a>
-          <Link
-            href="/strony-dla-firm-budowlanych#formularz"
+          <a
+            href="#formularz"
             className="budowlane-sticky-top__check"
             tabIndex={visible ? 0 : -1}
+            onClick={scrollToForm}
           >
             Sprawdź firmę
-          </Link>
+          </a>
         </div>
       </div>
     </div>
