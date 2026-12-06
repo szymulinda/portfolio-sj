@@ -70,22 +70,26 @@ export async function POST(request: Request) {
     const firmName = asString(body.firmName);
     const city = asString(body.city);
     const trade = asString(body.trade);
+    const hasWebsite = asString(body.hasWebsite);
     const consent = body.consent === true || body.consent === "true";
 
     if (!PHONE_PATTERN.test(phone)) {
       return NextResponse.json({ error: "Podaj poprawny numer telefonu." }, { status: 400 });
     }
-    if (firmName.length < 2 || firmName.length > 120) {
-      return NextResponse.json({ error: "Podaj nazwę firmy." }, { status: 400 });
+    if (firmName.length > 120) {
+      return NextResponse.json({ error: "Nazwa firmy jest za długa." }, { status: 400 });
     }
     if (city.length < 2 || city.length > 80) {
       return NextResponse.json({ error: "Podaj miasto." }, { status: 400 });
     }
-    if (trade.length < 5 || trade.length > 2000) {
+    if (trade.length < 3 || trade.length > 2000) {
       return NextResponse.json(
-        { error: "Opisz krótko, czym się zajmujesz (min. 5 znaków)." },
+        { error: "Opisz krótko, czym się zajmujesz." },
         { status: 400 }
       );
+    }
+    if (hasWebsite && hasWebsite.length > 40) {
+      return NextResponse.json({ error: "Niepoprawna wartość hasWebsite." }, { status: 400 });
     }
     if (!consent) {
       return NextResponse.json(
@@ -94,13 +98,15 @@ export async function POST(request: Request) {
       );
     }
 
-    subject = `Budowlane - sprawdzenie Google: ${firmName}`;
+    const firmLabel = firmName || "bez nazwy firmy";
+    subject = `Budowlane - sprawdzenie Google: ${firmLabel}`;
     textLines = [
       `Imię: ${name}`,
       `Telefon: ${phone}`,
-      `Firma: ${firmName}`,
+      `Firma: ${firmName || "-"}`,
       `Miasto: ${city}`,
       `Czym się zajmuje: ${trade}`,
+      `Ma stronę: ${hasWebsite || "-"}`,
       `Źródło: /strony-dla-firm-budowlanych`,
       `Czas: ${new Date().toISOString()}`,
     ];

@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       ...redirect301("/realizacje", "/portfolio"),
       ...redirect301("/seo", "/tworzenie-stron-www-opole"),
       ...redirect301("/polityka", "/polityka-prywatnosci"),
+      ...redirect301(
+        "/blog/jak-zdobyc-klientow-firma-budowlana-internet",
+        "/blog/jak-pozyskac-zlecenia-budowlane",
+      ),
     ];
   },
 };

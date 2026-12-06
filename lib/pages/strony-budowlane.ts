@@ -1,14 +1,36 @@
 export const PHONE_DISPLAY = "+48 693 720 677";
 export const PHONE_TEL = "+48693720677";
 
+export type RankDemoPhrase = {
+  query: string;
+  position: 1 | 2 | 3;
+  resultTitle: string;
+  resultUrl: string;
+  aboveLabel?: string;
+};
+
+export type ProofBadge = {
+  title: string;
+  detail: string;
+  count?: number;
+  countSuffix?: string;
+};
+
 export const stronyBudowlane = {
-  title: "Strony internetowe dla firm budowlanych - klienci z Google | Szymon Jurkun",
+  title: "Strona internetowa dla firmy budowlanej - klienci z Google | Szymon Jurkun",
   description:
-    "Strona, wizytówka Google i prowadzenie dla firm budowlanych i remontowych w całej Polsce. Żeby klienci z Twojej okolicy dzwonili do Ciebie.",
-  h1: "Strony internetowe dla firm budowlanych, które przynoszą telefony z Google",
+    "Strona internetowa dla firmy budowlanej, wizytówka Google i prowadzenie - żeby zlecenia z okolicy trafiały do Ciebie, nie do konkurencji.",
+  processHeading: "Strona internetowa dla firmy budowlanej - jak to wygląda",
+  heroKicker: "Dla firm budowlanych · Cała Polska",
+  h1Before: "Strony dla firm budowlanych, które ",
+  h1Accent: "przynoszą telefony",
+  h1After: " z Google",
+  h1: "Strony dla firm budowlanych, które przynoszą telefony z Google",
   heroSupport:
-    "Strona, wizytówka Google i prowadzenie - żeby klienci z Twojej okolicy dzwonili do Ciebie, a nie do konkurencji.",
-  ctaPrimary: "Bezpłatne sprawdzenie Twojej firmy w Google",
+    "Strona i wizytówka Google, dzięki którym klienci z okolicy dzwonią do Ciebie, a nie do konkurencji.",
+  heroTalk: "Wolisz porozmawiać?",
+  heroTalkAside: "Odbieram sam.",
+  ctaPrimary: "Bezpłatne sprawdzenie Twojej firmy w\u00A0Google",
 
   problemHeading: "Polecenia i portale przestają wystarczać",
   problem: [
@@ -25,68 +47,57 @@ export const stronyBudowlane = {
   ],
 
   proofHeading: "Dowód - firma budowlana z Opola",
-  proofLead:
-    "Firma z mojej rodziny - na niej zbudowałem ten system od podstaw.",
-  proofResults: [
-    "1. miejsce na „nadzór inwestorski opole”",
-    "2. miejsce na „roboty budowlane opole”",
-    "3. miejsce na „kosztorysy budowlane opole”",
-  ],
-  proofNote:
-    "Stan na 12.10.2026. Google, wyniki bezpłatne, bez reklam.",
-  proofLeads:
-    "Co najmniej 6 zapytań od firm w niecałe 2 tygodnie od publikacji - dane od właściciela firmy, stan na 26.10.2026.",
+  proofCaption:
+    "Stan na 12.10.2026: Google, wyniki bezpłatne bez reklam, lokalizacja Opole. Zapytania: dane od właściciela firmy, stan na 26.10.2026.",
   proofUrl: "https://atb-bud.pl",
   proofUrlLabel: "atb-bud.pl",
 
-  packagesHeading: "Pakiety",
-  packages: [
+  rankDemo: [
     {
-      name: "START",
-      tagline: "Klienci z Twojej okolicy",
-      price: "3 500 zł",
-      featured: false,
-      features: [
-        "Strona główna + do 3 podstron (usługi z miastem głównym albo miasta)",
-        "Realizacje i formularz",
-        "Wizytówka Google ustawiona z obszarem działania i SMS-em do proszenia klientów o opinię",
-        "Licznik telefonów i zapytań",
-        "1. miesiąc opieki",
-        "Raport po 30 dniach",
-      ],
+      query: "nadzór inwestorski opole",
+      position: 1,
+      resultTitle: "ATB-BUD - Nadzór inwestorski Opole",
+      resultUrl: "atb-bud.pl",
     },
     {
-      name: "WZROST",
-      tagline: "Klienci z całego regionu (do ok. 50 km)",
-      price: "5 900 zł",
-      featured: true,
-      features: [
-        "Strona główna + do 8 podstron (usługi, miasta z realizacjami, poradnik)",
-        "Formularz wyceny ze zdjęciem",
-        "FAQ i opinie",
-        "Pełna wizytówka Google",
-      ],
+      query: "roboty budowlane opole",
+      position: 2,
+      resultTitle: "ATB-BUD - Roboty budowlane Opole",
+      resultUrl: "atb-bud.pl",
+      aboveLabel: "OLX",
     },
     {
-      name: "PROWADZENIE",
-      tagline: "Rośniesz co miesiąc",
-      price: "690 zł",
-      priceSuffix: "/mies. od 2. miesiąca",
-      featured: false,
-      features: [
-        "Minimum 3 miesiące",
-        "Wizytówka: wpisy, zdjęcia realizacji, odpowiedzi na opinie",
-        "Do 4 nowych podstron z ustalonej listy",
-        "Raport co miesiąc: ile było telefonów i zapytań",
-      ],
+      query: "kosztorysy budowlane opole",
+      position: 3,
+      resultTitle: "ATB-BUD - Kosztorysy budowlane Opole",
+      resultUrl: "atb-bud.pl",
     },
-  ],
-  packagesFoot: [
-    "Możesz rozłożyć na 12 miesięcy: START z opieką 550 zł/mies., WZROST z opieką 790 zł/mies.",
-    "Płatność: 30% na start, 70% dopiero po akceptacji gotowej strony. Strona i pliki są Twoje.",
-  ],
+  ] as RankDemoPhrase[],
 
-  processHeading: "Jak to wygląda",
+  proofBadges: [
+    {
+      title: "1. miejsce w Google",
+      detail: "nadzór inwestorski Opole",
+      count: 1,
+    },
+    {
+      title: "Pierwsza w odpowiedzi Google",
+      detail: "lista firm przy „nadzór inwestorski opole”",
+    },
+    {
+      title: "Wizytówka 5,0",
+      detail: "4 opinie",
+      count: 5,
+      countSuffix: ",0",
+    },
+    {
+      title: "6+ zapytań od firm",
+      detail: "w niecałe 2 tygodnie od publikacji",
+      count: 6,
+      countSuffix: "+",
+    },
+  ] as ProofBadge[],
+
   process: [
     {
       title: "Telefon",
@@ -106,27 +117,27 @@ export const stronyBudowlane = {
     },
   ],
 
-  forWhomHeading: "Dla kogo",
-  forWhom: [
-    "Firmy budowlane i remontowe",
-    "Wykończenia wnętrz",
-    "Dachy i elewacje",
-    "Nadzór inwestorski i kosztorysy",
-    "Studnie i odwierty",
-  ],
-  forWhomNote: "Cała Polska. Wszystko zdalnie - telefon i WhatsApp.",
-
   faqHeading: "Pytania",
   faqs: [
     {
-      question: "Czy gwarantujesz pierwsze miejsce w Google?",
+      question: "Ile to kosztuje?",
       answer:
-        "Nie. Nikt uczciwy tego nie gwarantuje. Gwarantuję to, na co mam wpływ: układ jak w Opolu, płatność 70% dopiero po akceptacji gotowej strony i raport z liczbami telefonów oraz zapytań.",
+        "Zależy od liczby usług i miast, w których pracujesz. Cenę podaję na pierwszej rozmowie, zanim cokolwiek podpiszesz. Można rozłożyć płatność na raty.",
     },
     {
-      question: "Ile to trwa?",
+      question: "Czy gwarantujesz pierwsze miejsce w Google?",
       answer:
-        "Po umowie i zaliczce projekt zazwyczaj w 5 dni roboczych. Potem poprawki i publikacja. Dokładny termin ustalamy przy zakresie podstron i materiałów, które dostarczysz.",
+        "Nie. Nikt uczciwy tego nie gwarantuje. Gwarantuję to, na co mam wpływ: stronę i wizytówkę zrobione pod to, jak inwestor szuka w Google, 70% płatności dopiero po akceptacji gotowej strony i raport z liczbą telefonów i zapytań.",
+    },
+    {
+      question: "Mam zlecenia z poleceń. Po co mi to?",
+      answer:
+        "Polecenia są najlepsze, ale nie da się nimi sterować. Google daje drugie źródło zleceń na czas, gdy poleceń jest mniej. A polecony klient, który sprawdzi Cię w Google, zobaczy solidną firmę zamiast pustki.",
+    },
+    {
+      question: "Ile mojego czasu to zajmie?",
+      answer:
+        "Dwie krótkie rozmowy i materiały: zdjęcia z realizacji, lista usług i miast. Teksty piszę ja.",
     },
     {
       question: "Mam już stronę - czy trzeba robić nową?",
@@ -134,22 +145,35 @@ export const stronyBudowlane = {
         "Nie zawsze. Czasem wystarczy rozbudowa: podstrony pod usługi i miasta, formularz, poprawa wizytówki. Na rozmowie mówię wprost, co ma sens.",
     },
     {
-      question: "Czy muszę brać prowadzenie?",
+      question: "Czy strona i wizytówka są moje?",
       answer:
-        "Nie. Po 1. miesiącu wybierasz: prowadzenie 690 zł netto/mies., opieka 249 zł netto/mies. albo przekazanie plików i koniec współpracy.",
+        "Tak. Domena jest na Ciebie, wizytówka na Twoim koncie Google. Gdy kończymy współpracę, dostajesz pliki strony.",
     },
     {
-      question: "Kim jesteś?",
+      question: "Czy muszę brać prowadzenie?",
       answer:
-        "Szymon Jurkun, student informatyki AGH. Sam robię strony i sam odbieram telefon. Nie ma „zespołu od leadów” między nami.",
+        "Nie. Po pierwszym miesiącu wybierasz: prowadzenie, sama opieka techniczna albo przekazanie plików i koniec współpracy.",
+    },
+    {
+      question: "Kto będzie robił moją stronę?",
+      answer:
+        "Ja, Szymon Jurkun. Sam robię strony i sam odbieram telefon - bez pośredników. Pracuję zdalnie w całej Polsce: telefon i WhatsApp.",
     },
   ],
 
-  formHeading: "Bezpłatne sprawdzenie Twojej firmy w Google",
-  formLead:
-    "Napisz, czym się zajmujesz i w jakim mieście działasz. Oddzwonię z krótką oceną widoczności.",
+  formHeading: "Sprawdzę bezpłatnie, gdzie jest Twoja firma w Google",
+  formLead: "Oddzwonię w ciągu godziny (pn-czw, w godzinach pracy).",
   formSuccess: "Dzięki! Zadzwonię w ciągu godziny w dni robocze.",
+
+  endCtaHeading: "Sprawdzę, gdzie jest dziś Twoja firma w Google",
+  endCtaButton: "Bezpłatne sprawdzenie",
 
   guidesHeading: "Poradniki",
   guidesLead: "Krótkie teksty dla właścicieli firm budowlanych i remontowych.",
+
+  heroTrust: [
+    { label: "Wizytówka Google w pakiecie", icon: "map" as const },
+    { label: "Pomiar telefonów", icon: "phone" as const },
+    { label: "Projekt przed płatnością", icon: "preview" as const },
+  ],
 };

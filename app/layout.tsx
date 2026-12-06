@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { fraunces, ibmPlexSans } from "@/lib/fonts";
 import { site } from "@/lib/content";
 import { ogImage } from "@/lib/metadata";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,9 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `document.documentElement.classList.add("js");`,
           }}
         />
-        <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   );

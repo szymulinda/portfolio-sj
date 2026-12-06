@@ -49,7 +49,10 @@ seo-cluster-strony-budowlane/
 *-audit/
 seo-competitor-pages-*/
 seo-content-brief-*/
+seo-research/
+seo-briefs/
 
 # local tooling / screenshots
 .impeccable/
 .tmp-screenshots/
+.tmp-lighthouse/
