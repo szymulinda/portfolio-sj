@@ -5,37 +5,24 @@
     <title>Forms</title>
   </head>
   <body>
-    <!-- Netlify Forms detection only. Real submissions POST here from React. -->
-    <form
-      name="budowlane"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
+    <form name="budowlane" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="budowlane" />
       <input name="bot-field" />
-      <input name="name" />
-      <input name="phone" />
-      <input name="firmName" />
-      <input name="city" />
-      <input name="trade" />
-      <input name="hasWebsite" />
-      <input name="zrodlo" />
-      <input name="consent" />
+      <input name="name" type="text" />
+      <input name="phone" type="text" />
+      <input name="firmName" type="text" />
+      <input name="city" type="text" />
+      <input name="trade" type="text" />
+      <input name="hasWebsite" type="text" />
+      <input name="zrodlo" type="text" />
+      <input name="consent" type="text" />
     </form>
 
-    <form
-      name="kontakt"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
+    <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="kontakt" />
       <input name="bot-field" />
-      <input name="name" />
-      <input name="email" />
+      <input name="name" type="text" />
+      <input name="email" type="text" />
       <textarea name="message"></textarea>
     </form>
   </body>
