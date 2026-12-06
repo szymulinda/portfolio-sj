@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
-import { site } from "@/lib/content";
 import { InlineLink } from "@/components/InlineLink";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/pages/strony-budowlane";
 import { trackBudowlane } from "@/lib/budowlane-analytics";
@@ -60,7 +59,7 @@ export default function BudowlaneContactForm({
   const [phone, setPhone] = useState("");
   const [firmName, setFirmName] = useState("");
   const [consent, setConsent] = useState(false);
-  const [honeypot, setHoneypot] = useState("");
+  const [botField, setBotField] = useState("");
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -111,32 +110,32 @@ export default function BudowlaneContactForm({
     event.preventDefault();
     if (!validateStep(3)) return;
 
-    if (honeypot.trim()) {
+    if (botField.trim()) {
       setStatus("success");
       return;
     }
 
     const tradeValue = trade === "Inne" ? `Inne: ${tradeOther.trim()}` : trade;
+    const zrodloValue = slug ? `${zrodlo} · ${slug}` : zrodlo;
 
     setStatus("sending");
 
     try {
-      const response = await fetch("/api/kontakt", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          formType: "budowlane",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "budowlane",
+          "bot-field": "",
           name: name.trim(),
           phone: phone.trim(),
           firmName: firmName.trim(),
           city: city.trim(),
           trade: tradeValue,
           hasWebsite,
-          consent: true,
-          company: honeypot,
-          zrodlo,
-          ...(slug ? { slug } : {}),
-        }),
+          zrodlo: zrodloValue,
+          consent: "tak",
+        }).toString(),
       });
 
       if (response.ok) {
@@ -150,8 +149,12 @@ export default function BudowlaneContactForm({
         return;
       }
 
+      console.error("Form submit failed", { status: response.status });
       setStatus("error");
-    } catch {
+    } catch (error) {
+      console.error("Form submit failed", {
+        status: error instanceof Error ? error.name : "network",
+      });
       setStatus("error");
     }
   }
@@ -210,13 +213,13 @@ export default function BudowlaneContactForm({
     >
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
         <label>
-          Strona
+          Nie wypełniaj
           <input
-            name="company"
+            name="bot-field"
             tabIndex={-1}
             autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
+            value={botField}
+            onChange={(e) => setBotField(e.target.value)}
           />
         </label>
       </div>
@@ -427,12 +430,11 @@ export default function BudowlaneContactForm({
       ) : null}
 
       {status === "error" ? (
-        <p className="body-copy mt-6">
-          Wysyłka nie doszła. Napisz na{" "}
-          <a href={`mailto:${site.email}`} className="underline underline-offset-4">
-            {site.email}
-          </a>{" "}
-          albo zadzwoń.
+        <p className="body-copy mt-6" role="alert">
+          Coś poszło nie tak. Zadzwoń:{" "}
+          <a href={`tel:${PHONE_TEL}`} className="underline underline-offset-4">
+            {PHONE_DISPLAY}
+          </a>
         </p>
       ) : null}
 

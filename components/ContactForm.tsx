@@ -2,8 +2,9 @@
 
 import { FormEvent, useState } from "react";
 import Button from "@/components/Button";
-import { contact, site } from "@/lib/content";
+import { contact } from "@/lib/content";
 import { InlineLink } from "@/components/InlineLink";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/pages/strony-budowlane";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +12,7 @@ type Status = "idle" | "sending" | "success" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [botField, setBotField] = useState("");
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>(
     {}
   );
@@ -19,7 +21,6 @@ export default function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const company = String(data.get("company") ?? "").trim();
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
@@ -35,13 +36,24 @@ export default function ContactForm() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    if (botField.trim()) {
+      setStatus("success");
+      return;
+    }
+
     setStatus("sending");
 
     try {
-      const response = await fetch("/api/kontakt", {
+      const response = await fetch("/__forms.html", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, company }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "kontakt",
+          "bot-field": "",
+          name,
+          email,
+          message,
+        }).toString(),
       });
 
       if (response.ok) {
@@ -49,8 +61,12 @@ export default function ContactForm() {
         return;
       }
 
+      console.error("Form submit failed", { status: response.status });
       setStatus("error");
-    } catch {
+    } catch (error) {
+      console.error("Form submit failed", {
+        status: error instanceof Error ? error.name : "network",
+      });
       setStatus("error");
     }
   }
@@ -70,8 +86,14 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} className="relative mt-6 max-w-xl space-y-6" noValidate>
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
         <label>
-          Strona
-          <input name="company" tabIndex={-1} autoComplete="off" />
+          Nie wypełniaj
+          <input
+            name="bot-field"
+            tabIndex={-1}
+            autoComplete="off"
+            value={botField}
+            onChange={(e) => setBotField(e.target.value)}
+          />
         </label>
       </div>
       <label className="block">
@@ -103,12 +125,11 @@ export default function ContactForm() {
         ) : null}
       </label>
       {status === "error" ? (
-        <p className="body-copy">
-          Wysyłka nie doszła. Napisz bezpośrednio na{" "}
-          <a href={`mailto:${site.email}`} className="underline underline-offset-4">
-            {site.email}
+        <p className="body-copy" role="alert">
+          Coś poszło nie tak. Zadzwoń:{" "}
+          <a href={`tel:${PHONE_TEL}`} className="underline underline-offset-4">
+            {PHONE_DISPLAY}
           </a>
-          .
         </p>
       ) : null}
       <p className="mx-auto max-w-[70ch] text-[13px] leading-relaxed text-[var(--text-muted)]">

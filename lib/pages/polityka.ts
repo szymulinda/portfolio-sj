@@ -1,5 +1,5 @@
 export const polityka = {
-  updated: "27.10.2026",
+  updated: "6.12.2026",
   sections: [
     {
       heading: "1. Administrator danych",
@@ -10,7 +10,7 @@ export const polityka = {
     {
       heading: "2. Jakie dane zbieram",
       paragraphs: [
-        "Przez formularz kontaktowy: imię, adres e-mail i treść wiadomości. Dodatkowo serwer zapisuje adres IP oraz standardowe logi dostępowe, co jest konieczne do zapewnienia bezpieczeństwa serwisu.",
+        "Przez formularz kontaktowy: imię, adres e-mail i treść wiadomości. Przez formularz sprawdzenia firmy budowlanej: imię, telefon, opcjonalnie nazwa firmy, miasto, branża, informacja o stronie oraz źródło zgłoszenia. Dodatkowo serwer zapisuje adres IP oraz standardowe logi dostępowe, co jest konieczne do zapewnienia bezpieczeństwa serwisu.",
         "Serwis nie korzysta z plików cookies ani narzędzi analitycznych.",
       ],
     },
@@ -24,7 +24,7 @@ export const polityka = {
     {
       heading: "4. Komu przekazuję dane",
       paragraphs: [
-        "Dane mogą być przetwarzane przez podmioty, z których usług korzystam przy prowadzeniu serwisu: dostawcę hostingu oraz dostawcę usługi wysyłki wiadomości e-mail. Nie sprzedaję ani nie udostępniam danych w celach marketingowych.",
+        "Dane mogą być przetwarzane przez podmioty, z których usług korzystam przy prowadzeniu serwisu: dostawcę hostingu Netlify oraz Netlify Forms (dane z formularzy przechowywane w panelu Netlify). Nie sprzedaję ani nie udostępniam danych w celach marketingowych.",
       ],
     },
     {

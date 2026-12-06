@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!-- Netlify Forms detection only. Real submissions POST here from React. -->
+    <form
+      name="budowlane"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="budowlane" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="phone" />
+      <input name="firmName" />
+      <input name="city" />
+      <input name="trade" />
+      <input name="hasWebsite" />
+      <input name="zrodlo" />
+      <input name="consent" />
+    </form>
+
+    <form
+      name="kontakt"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="kontakt" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
