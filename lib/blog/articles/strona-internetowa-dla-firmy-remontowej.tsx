@@ -21,7 +21,7 @@ export const meta: BlogPostMeta = {
     "Klikalny telefon na wierzchu i krótki formularz ze zdjęciem skracają pierwszą rozmowę.",
     "Lekkie zdjęcia i wypisany obszar dojazdu chronią przed powrotem inwestora do mapy.",
   ],
-  wordCount: 800,
+  wordCount: 859,
   toc: [
     { id: "podstrony", title: "Podstrony pod usługi z miastem" },
     { id: "przed-po", title: "Realizacje przed i po" },
@@ -77,7 +77,7 @@ export function Content() {
         i poradnik. Dobór listy robimy na rozmowie, nie „z katalogu szablonu”.
       </BlogP>
       <BlogP>
-        Jeśli działasz w kilku miastach, nie twórz pustych landingów. Każde miasto powinno mieć
+        Jeśli działasz w kilku miastach, nie twórz pustych podstron miast. Każde miasto powinno mieć
         własne realizacje albo własny opis obszaru. Inaczej marnujesz czas i zaufanie.
       </BlogP>
 
@@ -219,8 +219,8 @@ export function Content() {
         nie bierzesz. Resztę składamy tak, żeby czytał właściciel firmy, nie copywriter z korporacji.
       </BlogP>
       <BlogP>
-        „Czy po publikacji koniec?”. Po 1. miesiącu masz raport. Potem wybierasz prowadzenie 690 zł
-        netto/mies., opiekę 249 zł albo pliki. Strona bez aktualnych realizacji starzeje się szybciej
+        „Czy po publikacji koniec?”. Po 1. miesiącu masz raport. Potem wybierasz prowadzenie, opiekę
+        albo przekazanie plików. Strona bez aktualnych realizacji starzeje się szybciej
         niż myślisz - szczególnie w remoncie, gdzie zdjęcia sprzed trzech lat wyglądają na cudzą firmę.
       </BlogP>
       <BlogP>

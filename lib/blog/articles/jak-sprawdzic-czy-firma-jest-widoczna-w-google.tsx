@@ -13,7 +13,7 @@ export const meta: BlogPostMeta = {
   description:
     "Jak sprawdzić widoczność firmy budowlanej w Google: checklista na komputer i telefon, jak czytać mapę z 3 firmami i co robić dalej.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "WIDOCZNOŚĆ",
   lead:
     "Zanim zamówisz stronę albo reklamę, sprawdź, czy widać Cię w Google tak jak inwestora z telefonu - checklisty na komputer i telefon oraz tabela „co dalej”.",
@@ -23,7 +23,7 @@ export const meta: BlogPostMeta = {
     "Zapisz datę, frazę, czy widać profil i stronę - bez arkusza zostaje tylko wrażenie „chyba jest OK”.",
     "Brak profilu, słaba strona lub widoczność tylko na nazwę firmy wymagają innych kolejnych kroków.",
   ],
-  wordCount: 1002,
+  wordCount: 704,
   toc: [
     { id: "przygotowanie", title: "Przygotowanie przed sprawdzeniem" },
     { id: "komputer", title: "Checklista na komputerze" },
@@ -42,7 +42,7 @@ export function Content() {
         firmami i tabela „co dalej”.
       </BlogP>
       <BlogP>
-        To nie jest audyt SEO. To 20-30 minut u siebie - z kartką i trybem prywatnym. Jeśli wolisz,
+        To nie jest pełny audyt. To 20-30 minut u siebie - z kartką i trybem prywatnym. Jeśli wolisz,
         żebym zrobił to razem z Tobą:{" "}
         <InlineLink href="/strony-dla-firm-budowlanych#formularz">
           bezpłatne sprawdzenie
@@ -51,9 +51,9 @@ export function Content() {
       </BlogP>
       <BlogCallout variant="rozmowy">
         <BlogP>
-          Właściciel często mówi: „u mnie widać stronę”. Potem okazuje się, że sprawdzał z
-          zalogowanego telefonu albo po nazwie firmy. Inwestor wpisuje usługę i miasto - i widzi
-          zupełnie inną mapę. Ten tekst jest po to, żebyś sprawdził to samo, co on.
+          Częsty błąd: sprawdzanie z zalogowanego telefonu albo po samej nazwie firmy. Inwestor
+          wpisuje usługę i miasto - i widzi zupełnie inną mapę. Ten tekst jest po to, żebyś
+          sprawdził to samo, co on.
         </BlogP>
       </BlogCallout>
 
@@ -107,9 +107,7 @@ export function Content() {
       />
       <BlogP>
         Jeśli zamiast mapy widzisz tylko reklamy i długie wyniki - i tak zapisz, czy Twoja domena
-        jest w pierwszej „ekranie” bez przewijania. Brak mapy nie znaczy, że „nie trzeba
-        wizytówki”. Często mapa pojawia się przy frazach lokalnych z telefonu silniej niż z
-        komputera.
+        jest na pierwszym ekranie bez przewijania. Brak mapy nie znaczy, że „nie trzeba wizytówki”.
       </BlogP>
 
       <BlogSectionHeading id="telefon" index={3}>
@@ -211,7 +209,7 @@ export function Content() {
           </tr>
           <tr>
             <td>Widać Cię tylko z nazwy firmy</td>
-            <td>Brand OK, usługi lokalne słabe</td>
+            <td>Nazwa firmy OK, usługi lokalne słabe</td>
             <td>Buduj frazy usługa + miasto, nie tylko nazwę</td>
           </tr>
         </tbody>
@@ -225,15 +223,6 @@ export function Content() {
         i usługi; tydzień 3 - poproś o 2-3 opinie po odbiorach; tydzień 4 - powtórz te same frazy i
         porównaj notatkę. Jeśli nadal cisza na mapie, rozmawiaj o stronie pod usługi i miasta.
       </BlogP>
-      <BlogCallout variant="rozmowy">
-        <BlogP>
-          Sytuacje z rozmów (bez nazwisk): właściciel sprawdzał tylko nazwę firmy i myślał, że „jest w
-          Google”, a na „remont + miasto” nie było ani profilu, ani strony. Inny: profil był, ale poza
-          top 10, bo zero zdjęć i trzy opinie sprzed dwóch lat. Trzeci: strona istniała, ale telefon
-          był tylko w stopce - z telefonu inwestor nie dzwonił. Test widoczności ma złapać takie rzeczy
-          zanim wydasz na reklamę.
-        </BlogP>
-      </BlogCallout>
       <BlogChecklist
         title="Checklista notatki po teście (wypełnij w notesie):"
         items={[

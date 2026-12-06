@@ -13,20 +13,20 @@ export const meta: BlogPostMeta = {
   description:
     "Ile kosztuje strona internetowa dla firmy budowlanej w 2026: tabela poziomów, koszty po publikacji, pytania do wykonawcy i rachunek zwrotu.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "KOSZTY",
   lead:
     "Pytanie „ile kosztuje strona” pada od razu - i słusznie. Poniżej mapa rynku na 2026, tabela poziomów i lista pytań do wykonawcy, żeby porównywać oferty po zakresie, nie po samej kwocie.",
   summary: [
     "Porównuj poziomy (szablon, freelancer, agencja, strona pod Google) pod kątem podstron, wizytówki i pomiaru - nie tylko ceny końcowej.",
-    "Wizytówka sama odpowiada „czy firma istnieje”; podstrony usług i miast budują zapytania z wyszukiwarki.",
+    "Prosta strona-wizytówka (jedna strona) sama odpowiada „czy firma istnieje”; podstrony usług i miast budują zapytania z wyszukiwarki.",
     "Po publikacji liczą się domena, hosting i ewentualna opieka lub prowadzenie treści - spisz to w rocznym budżecie.",
     "Zwrot licz przez C wdrożenia i zysk X z typowego zlecenia; dopisz koszt portali i godzin na wyceny bez umowy.",
   ],
-  wordCount: 1306,
+  wordCount: 1048,
   toc: [
     { id: "widelki", title: "Tabela poziomów na rynku" },
-    { id: "roznica", title: "Wizytówka kontra strona pod Google" },
+    { id: "roznica", title: "Prosta strona-wizytówka kontra strona pod Google" },
     { id: "cena", title: "Co wpływa na cenę" },
     { id: "po", title: "Koszty po publikacji" },
     { id: "pytania", title: "Pytania do wykonawcy przed zamówieniem" },
@@ -40,16 +40,16 @@ export function Content() {
       <BlogP>
         Pytanie „ile kosztuje strona” pada od razu - i słusznie. Poniżej masz mapę rynku na 2026,
         tabelę poziomów (co dostajesz, czego brakuje), koszty po publikacji i listę pytań do
-        wykonawcy. Jeśli rozważasz{" "}
+        wykonawcy. Jeśli szukasz wykonawcy, zobacz:{" "}
         <InlineLink href="/strony-dla-firm-budowlanych">
           strona internetowa dla firmy budowlanej
         </InlineLink>{" "}
-        jako własną inwestycję, najpierw ustal zakres: usługi, miasta, materiały - potem porównuj
-        oferty.
+        z bezpłatnym sprawdzeniem widoczności. Najpierw ustal zakres: usługi, miasta, materiały -
+        potem porównuj oferty.
       </BlogP>
       <BlogP>
-        Ten tekst jest dla właściciela ekipy. Kwoty pakietów z mojej oferty celowo pomijam - landing
-        i rozmowa są od tego. Tu chodzi o to, za co realnie płacisz na rynku i jak nie porównywać
+        Ten tekst jest dla właściciela ekipy. Kwoty pakietów z mojej oferty celowo pomijam - formularz
+        bezpłatnego sprawdzenia i rozmowa są od tego. Tu chodzi o to, za co realnie płacisz na rynku i jak nie porównywać
         jabłka z gruszką. Jeśli ktoś podaje jedną kwotę bez listy podstron i bez wizytówki - nie
         wiesz, czy kupujesz narzędzie do zapytań, czy plik HTML „na szybko”.
       </BlogP>
@@ -104,23 +104,21 @@ export function Content() {
         </tbody>
       </BlogTable>
       <BlogP>
-        Nie porównaj samej ceny końcowej. Sprawdź, czy w cenie są teksty, czy dostajesz pusty
+        Nie porównuj samej ceny końcowej. Sprawdź, czy w cenie są teksty, czy dostajesz pusty
         szablon. Czy ktoś ustawia wizytówkę Google. Czy jest raport z telefonów po miesiącu. Oferta
         „strona za X” bez tych odpowiedzi to często tylko układ graficzny.
       </BlogP>
-      <BlogCallout variant="rozmowy">
-        <BlogP>
-          Przykład z rozmów: właściciel dostał dwie wyceny - jedną „tanią” i jedną droższą. Tania nie
-          obejmowała tekstów usług ani profilu. Droższa miała podstrony i wizytówkę. Po doprecyzowaniu
-          zakresu tania „urosła” do podobnego rzędu. Porównuj zakres, nie nagłówek maila.
-        </BlogP>
-      </BlogCallout>
+      <BlogP>
+        Porównuj zakres, nie kwotę z nagłówka maila - tania oferta bez tekstów i wizytówki po
+        doprecyzowaniu często przestaje być tania.
+      </BlogP>
 
       <BlogSectionHeading id="roznica" index={2}>
-        Wizytówka kontra strona pod Google
+        Prosta strona-wizytówka kontra strona pod Google
       </BlogSectionHeading>
       <BlogP>
-        Prosta wizytówka odpowiada na pytanie: „czy ta firma istnieje?”. Ma telefon, kilka zdjęć i
+        Prosta strona-wizytówka (jedna strona) odpowiada na pytanie: „czy ta firma istnieje?”. Ma
+        telefon, kilka zdjęć i
         opis. To lepsze niż brak strony. Nie rozwiązuje sytuacji, gdy ktoś wpisuje „remont łazienki
         + miasto” i porównuje trzy firmy z mapy.
       </BlogP>
@@ -140,16 +138,10 @@ export function Content() {
         </InlineLink>
         .
       </BlogP>
-      <BlogP>
-        W rozmowach słyszę: „chcę stronę jak konkurencja”. Potem okazuje się, że konkurencja ma osiem
-        podstron usług i świeże zdjęcia. Za to się płaci, nie za gradient w nagłówku. Drugie
-        częste pytanie: „wystarczy Facebook?”. Facebook nie zastępuje Map Google przy frazie usługa
-        + miasto - tam inwestor i tak kończy porównanie.
-      </BlogP>
       <BlogChecklist
-        title="Checklista: czy potrzebujesz tylko wizytówki, czy strony pod zapytania?"
+        title="Checklista: czy wystarczy prosta strona-wizytówka, czy potrzebujesz strony pod zapytania?"
         items={[
-          "Masz jedną usługę i jeden obszar - start od wizytówki + prosta strona z telefonem",
+          "Masz jedną usługę i jeden obszar - start od prostej strony-wizytówki + telefon",
           "Masz 3+ usługi albo kilka miast - planuj podstrony, nie one-page „o nas”",
           "Konkurencja już jest na mapie z opiniami - sama „ładna strona” nie wystarczy",
           "Chcesz mierzyć telefony - ustal pomiar przed startem, nie po trzech miesiącach",
@@ -308,9 +300,10 @@ export function Content() {
         domknij checklistę widoczności, potem oceniaj zwrot.
       </BlogP>
       <BlogP>
-        U firmy budowlanej z Opola (ATB-BUD) po publikacji strony właściciel zgłosił 6+ zapytań od
-        firm w niecałe 2 tygodnie (stan na 26.10.2026; widoczność w Google sprawdzana 12.10.2026,
-        lokalizacja Opole). To przykład własnego źródła - nie szablon „gwarancji telefonów”.
+        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
+        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
+        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
+        gwarancja.
       </BlogP>
       <BlogP>
         Podsumowanie decyzji zakupowej: wypisz zakres (usługi, miasta, wizytówka, pomiar), zbierz

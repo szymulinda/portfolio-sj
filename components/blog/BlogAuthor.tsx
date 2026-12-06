@@ -1,11 +1,10 @@
 import Link from "next/link";
+import BlogAuthorPhoto from "@/components/blog/BlogAuthorPhoto";
 
 export default function BlogAuthor() {
   return (
     <aside className="blog-author">
-      <span className="blog-meta__avatar" aria-hidden>
-        SJ
-      </span>
+      <BlogAuthorPhoto size={64} />
       <div>
         <p className="blog-author__name">
           <Link href="/o-mnie">Szymon Jurkun</Link>

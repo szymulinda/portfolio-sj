@@ -13,17 +13,17 @@ export const meta: BlogPostMeta = {
   description:
     "Fixly i Oferteo czy własna strona: porównanie kto płaci, ile ekip, czyje źródło, kiedy portal ma sens i jak policzyć koszt zlecenia.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "PORTALE",
   lead:
     "Fixly i Oferteo dają szybki kontakt do kogoś, kto już szuka ekipy; własna strona i wizytówka budują źródło, które zostaje przy firmie. Pytanie brzmi: co zostaje po roku i ile kosztuje jedno zamknięte zlecenie.",
   summary: [
     "Na portalu płacisz za dostęp do kontaktu współdzielonego z innymi ekipami; strona i profil są Twoim kanałem.",
-    "Portal ma sens przy lukach w grafiku lub nowym rynku - policz P/Z względem zysku X z typowego zlecenia.",
+    "Portal ma sens przy lukach w grafiku lub nowym rynku - policz koszt jednego zamkniętego zlecenia względem zysku z typowego zlecenia.",
     "Sensowny mix: wizytówka, strona pod usługi i miasta, polecenia; portal tylko w słabszych tygodniach z limitem.",
     "W 15 minut możesz zapisać jedną decyzję: zostaw, ogranicz lub pauza 30 dni - zamiast kolejnej opinii z grupy.",
   ],
-  wordCount: 1002,
+  wordCount: 786,
   toc: [
     { id: "porownanie", title: "Tabela porównania" },
     { id: "kiedy", title: "Kiedy portal ma sens" },
@@ -106,7 +106,7 @@ export function Content() {
         </BlogP>
         <BlogP>
           Drugi błąd: liczysz „zlecenie z portalu” jako darmowe, bo „i tak bym pojechał na wycenę”.
-          Czas brygady i paliwo to koszt. Bez nich P/Z wygląda sztucznie dobrze.
+          Czas brygady i paliwo to koszt. Bez nich koszt zamkniętego zlecenia wygląda sztucznie dobrze.
         </BlogP>
       </BlogCallout>
 
@@ -123,15 +123,18 @@ export function Content() {
       />
       <BlogP>
         Portal przestaje mieć sens, gdy: kupujesz kontakty „na zapas”, nie dzwonisz w 15 minut, albo
-        80% wycen to wyścig cenowy z pięcioma ekipami. Wtedy płacisz za udział w licytacji, nie za
+        większość wycen to wyścig cenowy z pięcioma ekipami. Wtedy płacisz za udział w licytacji, nie za
         klienta.
       </BlogP>
       <BlogCallout variant="rozmowy">
         <BlogP>
-          W rozmowach słyszę: „na Oferteo jest ruch, ale zamykam co dziesiąte”. To nie jest problem
-          portalu jako takiego - to rachunek, którego trzeba doglądać co miesiąc. Drugi typ rozmowy:
-          „wyłączę portal, jak tylko będzie strona”. Lepiej: ogranicz portal stopniowo, gdy własne
-          źródło zaczyna dawać telefony.
+          Właściciel firmy remontowej, z którym rozmawiałem, swoje doświadczenie z portalem
+          podsumował jednym słowem: „dramat”. To nie znaczy, że portal nie działa nikomu - znaczy, że
+          trzeba go liczyć co miesiąc.
+        </BlogP>
+        <BlogP>
+          Drugi typ rozmowy: „wyłączę portal, jak tylko będzie strona”. Lepiej: ogranicz portal
+          stopniowo, gdy własne źródło zaczyna dawać telefony.
         </BlogP>
       </BlogCallout>
       <BlogChecklist
@@ -153,8 +156,8 @@ export function Content() {
         Weź, ile wydałeś na punkty / odpowiedzi w miesiącu - oznacz jako{" "}
         <strong className="text-[var(--text)]">P</strong>. Policz, ile wycen wystawiłeś z tego
         źródła - <strong className="text-[var(--text)]">W</strong>. Ile zleceń zamknąłeś -{" "}
-        <strong className="text-[var(--text)]">Z</strong>. Koszt jednego zamkniętego zlecenia to P
-        dzielone przez Z (nie przez W).
+        <strong className="text-[var(--text)]">Z</strong>. Koszt jednego zamkniętego zlecenia to wydatek
+        na portal podzielony przez liczbę umów (P dzielone przez Z, nie przez W).
       </BlogP>
       <BlogP>
         Dopisz czas: godziny na dojazdy i oferty, które nic nie dały. Jeśli godzinę pracy ekipy
@@ -162,7 +165,8 @@ export function Content() {
         typowego zlecenia (X).
       </BlogP>
       <BlogP>
-        Jeśli P/Z jest blisko X albo wyższe - portal Cię zjada. Jeśli P/Z jest wyraźnie poniżej X i
+        Jeśli koszt zamkniętego zlecenia jest blisko X albo wyższy - portal Cię zjada. Jeśli jest
+        wyraźnie poniżej X i
         masz wolne terminy - możesz go zostawić jako uzupełnienie. Podstaw swoje liczby; nie ma tu
         „średniej branży”, która pasuje do każdej ekipy.
       </BlogP>
@@ -195,9 +199,10 @@ export function Content() {
         dawać telefony, ograniczasz punkty zamiast dokładać.
       </BlogP>
       <BlogP>
-        U firmy budowlanej z Opola (ATB-BUD) po stronie i wizytówce właściciel zgłosił napływ zapytań
-        od firm (stan 26.10.2026) przy wcześniejszej widoczności lokalnej (12.10.2026). To przykład
-        własnego kanału - nie argument „wyłącz Oferteo jutro”.
+        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
+        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
+        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
+        gwarancja.
       </BlogP>
       <BlogP>
         Więcej o miksie źródeł:{" "}
@@ -239,15 +244,6 @@ export function Content() {
         Po 15 minutach powinieneś mieć jedną decyzję na kartce: zostaw / ogranicz / pauza 30 dni.
         Reszta to wykonanie, nie kolejne opinie z grupy FB.
       </BlogP>
-      <BlogCallout variant="rozmowy">
-        <BlogP>
-          Sytuacje z rozmów: ekipa żyła z Oferteo przez dwa sezony, P/Z był OK przy pełnym grafiku, a
-          po ciszy zimowej punkty „zjadały” marżę bez umów - wtedy pauza i wizytówka. Inna ekipa weszła
-          na Fixly tylko na nową usługę w sąsiednim powiecie, bo lokalnie nie miała jeszcze opinii -
-          portal jako most, nie fundament. Trzecia: wyłączyła portal z dnia na dzień bez własnego
-          kanału i została bez telefonów na miesiąc. Lepiej schodzić stopniowo.
-        </BlogP>
-      </BlogCallout>
       <BlogP>
         Jeśli wybierasz własne źródło, zacznij od widoczności i zakresu strony, nie od „ładnego
         logo”. Porównanie widełek rynkowych:{" "}
@@ -261,15 +257,11 @@ export function Content() {
         .
       </BlogP>
       <BlogP>
-        Chcesz przejrzeć widoczność i rachunek źródeł razem?{" "}
-        <InlineLink href="/strony-dla-firm-budowlanych#formularz">
-          Formularz na landingu
-        </InlineLink>{" "}
-        albo{" "}
+        Chcesz przejrzeć widoczność i rachunek źródeł razem? Jeśli szukasz wykonawcy, zobacz:{" "}
         <InlineLink href="/strony-dla-firm-budowlanych">
           strona internetowa dla firmy budowlanej
-        </InlineLink>
-        .
+        </InlineLink>{" "}
+        z bezpłatnym sprawdzeniem widoczności.
       </BlogP>
     </>
   );

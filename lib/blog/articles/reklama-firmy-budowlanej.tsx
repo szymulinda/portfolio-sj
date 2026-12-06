@@ -9,21 +9,21 @@ import type { BlogPostMeta } from "@/lib/blog/types";
 
 export const meta: BlogPostMeta = {
   slug: "reklama-firmy-budowlanej",
-  title: "Reklama firmy budowlanej - co działa lokalnie zanim wydasz budżet",
+  title: "Reklama firmy remontowej i budowlanej - co działa, a co tylko kosztuje",
   description:
     "Reklama firmy budowlanej lokalnie: tabela form (Google, FB, portale, baner, auto), czas do zapytań i kolejność wdrażania dla małej ekipy.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "REKLAMA",
   lead:
-    "Reklama firmy budowlanej nie zaczyna się od wrzucenia budżetu w Facebooka - zaczyna się od tego, skąd inwestor ma Cię znaleźć, zanim kupisz kliknięcia.",
+    "Reklama firmy remontowej i budowlanej nie zaczyna się od wrzucenia budżetu w Facebooka - zaczyna się od tego, skąd inwestor ma Cię znaleźć, zanim kupisz kliknięcia.",
   summary: [
     "Najpierw wizytówka i strona ze spójnym telefonem; płatne kliknięcia i portale dopiero w lukach kalendarza.",
     "Tabela form pokazuje koszt startu i czas do zapytań - odwrócona kolejność pali budżet.",
-    "Google Ads wymaga zweryfikowanego profilu, CTA na stronie i limitu dziennego z notatką telefonów.",
+    "Reklamy Google dokładaj dopiero, gdy masz profil, stronę z telefonem na górze i notes telefonów - inaczej płacisz za kliknięcia w pustkę.",
     "Baner i auto dogrywają lokalnie, ale kończą się na mapie - bez profilu numer znika z pamięci.",
   ],
-  wordCount: 1008,
+  wordCount: 854,
   toc: [
     { id: "przeglad", title: "Przegląd form reklamy" },
     { id: "kolejnosc", title: "Kolejność wdrażania dla małej firmy" },
@@ -38,25 +38,19 @@ export function Content() {
   return (
     <>
       <BlogP>
-        Reklama firmy budowlanej nie zaczyna się od „wrzuć budżet w Facebooka”. Zaczyna się od
-        pytania: skąd inwestor ma Cię znaleźć, zanim kupisz kliknięcia. Poniżej przegląd form,
+        Reklama firmy remontowej i budowlanej nie zaczyna się od „wrzuć budżet w Facebooka”. Zaczyna
+        się od pytania: skąd inwestor ma Cię znaleźć, zanim kupisz kliknięcia. Poniżej przegląd form,
         tabela kosztów startu i kolejność dla małej ekipy.
       </BlogP>
       <BlogP>
         Nie ma tu kwot z moich pakietów. Są ramy: co robić najpierw, co później, co zostawić na
-        sezon. Landing:{" "}
+        sezon. Więcej o ofercie:{" "}
         <InlineLink href="/strony-dla-firm-budowlanych">
           strony dla firm budowlanych
         </InlineLink>
         .
       </BlogP>
-      <BlogCallout variant="rozmowy">
-        <BlogP>
-          W rozmowach słyszę: „wydaliśmy na Ads, a telefon milczy”. Często okazuje się, że nie było
-          wizytówki, strona nie miała telefonu na górze, a leady wpadały w sobotę bez oddzwonienia.
-          Reklama nie naprawia braku bazy.
-        </BlogP>
-      </BlogCallout>
+      <BlogP>Reklama nie naprawia braku bazy.</BlogP>
 
       <BlogSectionHeading id="przeglad" index={1}>
         Przegląd form reklamy
@@ -236,8 +230,8 @@ export function Content() {
         Portale i social
       </BlogSectionHeading>
       <BlogP>
-        Portale: dopychacz w słabszych miesiącach, nie fundament. Rachunek P/Z (wydatek / zamknięte
-        zlecenia) opisuję w{" "}
+        Portale: dopychacz w słabszych miesiącach, nie fundament. Rachunek kosztu jednego zamkniętego
+        zlecenia (wydatek na portal podzielony przez liczbę umów) opisuję w{" "}
         <InlineLink href="/blog/fixly-oferteo-czy-wlasna-strona">
           Fixly i Oferteo czy własna strona
         </InlineLink>
@@ -249,7 +243,7 @@ export function Content() {
       </BlogP>
       <BlogCallout variant="uwaga">
         <BlogP>
-          Typowy błąd social: postujesz zdjęcia bez miasta i bez CTA. Albo płatisz za zasięg do osób
+          Typowy błąd social: postujesz zdjęcia bez miasta i bez CTA. Albo płacisz za zasięg do osób
           spoza dojazdu. Trzymaj obszar jak w wizytówce. Dobry post: miasto, zakres, zdjęcie realizacji,
           telefon albo link do wizytówki.
         </BlogP>
@@ -310,7 +304,7 @@ export function Content() {
         Jeśli masz 15 minut w tym tygodniu: zrób test 3 fraz na telefonie, popraw wizytówkę albo
         zapisz, czego brakuje, i dopiero wtedy myśl o płatnym. Ta kolejność chroni budżet lepiej niż
         kolejna „promocja na leady”. Zapisz też w notesie: skąd był ostatni telefon, który dał umowę
-        - to Twój punkt startu do kolejności kanałów w następnym miesiącu pracy na budowie i w biurze.
+        - to Twój punkt startu do kolejności kanałów w następnym miesiącu.
       </BlogP>
       <BlogP>
         Chcesz ułożyć kolejność pod Twoją ekipę?{" "}

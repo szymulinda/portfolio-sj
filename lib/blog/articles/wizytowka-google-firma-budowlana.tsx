@@ -13,7 +13,7 @@ export const meta: BlogPostMeta = {
   description:
     "Wizytówka Google dla firmy budowlanej bez biura: kroki ustawienia, obszar działania, typowe błędy, opinie po odbiorze i SMS z linkiem.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "WIZYTÓWKA GOOGLE",
   lead:
     "Wizytówka Google dla firmy budowlanej bez biura to normalny układ w branży: pracujesz z samochodu i z placu, a profil ustawiasz pod obszar działania z ukrytym adresem.",
@@ -23,7 +23,7 @@ export const meta: BlogPostMeta = {
     "Fałszywy adres, nazwa-hasło i obszar „cała Polska” grożą zawieszeniem profilu w sezonie.",
     "Opinie po odbiorze (SMS bez nagród) i spójność ze stroną budują zaufanie szybciej niż sama „ładna wizytówka”.",
   ],
-  wordCount: 1300,
+  wordCount: 1116,
   toc: [
     { id: "po-co", title: "Po co wizytówka bez biura" },
     { id: "zaloz", title: "Jak założyć wizytówkę Google" },
@@ -67,8 +67,8 @@ export function Content() {
       </BlogP>
       <BlogP>
         Strona i wizytówka muszą mówić to samo: nazwa, telefon, obszar, zakres. Rozjazd danych
-        osłabia zaufanie u człowieka i w Google. W rozmowach słyszę: „mam adres domu w profilu i
-        dzwonią z zapytaniem o dojazd pod drzwi”. Ukrycie adresu i jasny obszar kończy ten problem.
+        osłabia zaufanie u człowieka i w Google. Ukrycie adresu i jasny obszar kończy problem z
+        dzwonieniem pod drzwi.
       </BlogP>
       <BlogP>
         Drugi powód: opinie. Inwestor porównuje dwie ekipy w 30 sekund. Profil z 12 opiniami i
@@ -85,7 +85,7 @@ export function Content() {
         Jak założyć wizytówkę Google
       </BlogSectionHeading>
       <BlogP>
-        Zaloguj się na konto Google, wejdź na business.google.com/add i dodaj firmę. Nazwa ma
+        Zaloguj się na konto Google, wejdź na business.google.com i dodaj firmę. Nazwa ma
         brzmieć jak w CEIDG / na umowach - bez doklejania miast i usług do nazwy.
       </BlogP>
       <BlogP>
@@ -210,7 +210,7 @@ export function Content() {
       </BlogTable>
       <BlogP>
         Google traktuje wizytówkę jako odwzorowanie realnej firmy. Fałszywy adres albo nazwa typu
-        „Najlepszy Remont Łazienki Opole Centrum” to nie „trik SEO”. To ryzyko, że profil zniknie w
+        „Najlepszy Remont Łazienki Opole Centrum” to nie sprytny trik. To ryzyko, że profil zniknie w
         najgorszym momencie sezonu.
       </BlogP>
       <BlogP>
@@ -224,16 +224,6 @@ export function Content() {
           przewaga na mapie nie jest warta zawieszenia wizytówki w kwietniu.
         </BlogP>
       </BlogCallout>
-      <BlogCallout variant="rozmowy">
-        <BlogP>
-          Sytuacja z rozmów: firma pod miastem powiatowym chciała „być w mieście wojewódzkim na
-          mapie”, więc wpisała cudzy adres. Profil dostał problemy z weryfikacją i zaufaniem.
-          Poprawny układ: ukryty adres, obszar z gminami, w których naprawdę stawiacie ekipę. Inna
-          rozmowa: nazwa z doklejonym „remont łazienek Opole” - Google i tak prosi o zgodność z
-          dokumentami firmy. Lepiej wygrać zdjęciami i opiniami niż nazwą-hasłem.
-        </BlogP>
-      </BlogCallout>
-
       <BlogSectionHeading id="opinie" index={5}>
         Opinie po odbiorze robót
       </BlogSectionHeading>
@@ -294,15 +284,15 @@ export function Content() {
         ]}
       />
       <BlogP>
-        U firmy budowlanej z Opola (ATB-BUD) spójna wizytówka i strona szły w parze z widocznością w
-        lokalnych wynikach (sprawdzenie 12.10.2026, lokalizacja Opole) oraz zapytań od firm
-        zgłoszonych przez właściciela do 26.10.2026. Profil bez zdjęć i bez obszaru takiej roboty
-        nie zrobi.
+        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
+        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
+        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
+        gwarancja. Profil bez zdjęć i bez obszaru takiej roboty nie zrobi.
       </BlogP>
       <BlogP>
         Pytanie na koniec: „czy sam ogarnę wizytówkę?”. Tak - jeśli przejdziesz kroki z tego tekstu
         i nie pójdziesz w triki z adresem. Jeśli wolisz, żebym przeszedł ustawienia razem ze stroną,
-        jest do tego rozmowa na landingu. Ważne: profil bez regularnych zdjęć i bez opinii po
+        jest do tego rozmowa. Ważne: profil bez regularnych zdjęć i bez opinii po
         odbiorach szybko wygląda na martwy - nawet gdy kategorie i godziny są dobrze ustawione.
       </BlogP>
       <BlogP>

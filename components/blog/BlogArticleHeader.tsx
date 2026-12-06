@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { fraunces } from "@/lib/fonts";
+import BlogAuthorPhoto from "@/components/blog/BlogAuthorPhoto";
 import {
   formatBlogDate,
   readingMinutes,
@@ -43,9 +44,7 @@ export default function BlogArticleHeader({
       <p className="blog-header__lead">{lead}</p>
 
       <div className="blog-meta">
-        <span className="blog-meta__avatar" aria-hidden>
-          SJ
-        </span>
+        <BlogAuthorPhoto size={40} />
         <div className="blog-meta__text">
           <Link href="/o-mnie" className="blog-meta__author">
             Szymon Jurkun

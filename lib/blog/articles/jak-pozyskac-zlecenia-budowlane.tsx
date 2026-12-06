@@ -14,17 +14,17 @@ export const meta: BlogPostMeta = {
   description:
     "Jak pozyskać zlecenia budowlane i skąd je brać: tabela źródeł, mix 2-3 kanałów, sezon jesień-zima oraz własne źródło z Google.",
   publishedAt: "2026-12-06",
-  draft: true,
+  draft: false,
   category: "KLIENCI Z GOOGLE",
   lead:
     "Jak pozyskać zlecenia budowlane, gdy sezon siada, a znajomi kończą remonty? Internet nie zastąpi dobrej roboty na budowie, ale może dać drugie źródło telefonów niezależne od poleceń.",
   summary: [
     "Porównaj źródła pod kątem tego, ile ekip dostaje ten sam kontakt i czy kanał zostaje przy firmie po wyłączeniu konta.",
-    "Wystarczą 2-3 aktywne kanały naraz - mierz umowy i P/Z, nie same leady z portali.",
+    "Wystarczą 2-3 aktywne kanały naraz - mierz umowy i koszt zamkniętego zlecenia z portalu, nie same leady.",
     "Jesień i zima to czas na wizytówkę, podstrony usług i test widoczności, zanim ruszy wiosenny sezon.",
     "Własna strona i wizytówka w Google budują źródło, które nie resetuje się do zera, gdy skończą się punkty na portalu.",
   ],
-  wordCount: 1312,
+  wordCount: 1154,
   toc: [
     { id: "sytuacje", title: "Trzy sytuacje z rozmów" },
     { id: "tabela", title: "Tabela źródeł zleceń" },
@@ -39,19 +39,19 @@ export function Content() {
   return (
     <>
       <BlogP>
-        Jak pozyskać zlecenia budowlane, gdy sezon siada, a znajomi kończą remonty? To samo pytanie
-        wraca jako skąd brać zlecenia budowlane - tylko innymi słowami. Internet nie zastąpi dobrej
+        Jak pozyskać zlecenia budowlane, gdy sezon siada, a znajomi kończą remonty? Albo krócej: skąd
+        brać zlecenia budowlane. Internet nie zastąpi dobrej
         roboty na budowie. Może jednak dać drugie źródło telefonów, które nie zależy od tego, kto
         akurat Cię wspomni przy kawie.
       </BlogP>
       <BlogP>
         Poniżej masz tabelę źródeł, typowy mix 2-3 kanałów i plan na słabsze miesiące. Chodzi o to,
         żebyś świadomie wybrał, jak pozyskać klientów bez oddawania całego kalendarza portalom.
-        Jeśli potrzebujesz oferty{" "}
+        Jeśli szukasz wykonawcy, zobacz:{" "}
         <InlineLink href="/strony-dla-firm-budowlanych">
           strona internetowa dla firmy budowlanej
         </InlineLink>{" "}
-        pod zapytania z Google - mam to osobno, ze sprawdzeniem widoczności na start.
+        z bezpłatnym sprawdzeniem widoczności.
       </BlogP>
 
       <BlogSectionHeading id="sytuacje" index={1}>
@@ -60,8 +60,7 @@ export function Content() {
       <BlogCallout variant="rozmowy">
         <BlogP>
           Sytuacja pierwsza: zlecenia tylko z poleceń. Kalendarz pełny, dopóki ktoś kogoś zna. Potem
-          cisza. Właściciel mówi: „nie potrzebuję internetu”. Po dwóch pustych miesiącach dzwoni z
-          innym tonem.
+          cisza. Właściciel mówi: „nie potrzebuję internetu”.
         </BlogP>
         <BlogP>
           Sytuacja druga: po sezonie cisza, a stałe koszty zostają. Portale dają leady, ale wyceny idą
@@ -177,7 +176,7 @@ export function Content() {
         </InlineLink>
         . Formy reklamy obok:{" "}
         <InlineLink href="/blog/reklama-firmy-budowlanej">
-          reklama firmy remontowej i budowlanej
+          reklama firmy remontowej i budowlanej - co działa, a co tylko kosztuje
         </InlineLink>
         .
       </BlogP>
@@ -283,9 +282,12 @@ export function Content() {
         portalu?”. Domena, zdjęcia, opinie i podstrony usług nie znikają z konta Oferteo. Wymagają
         jednak startu: materiały, spójne dane, ktoś kto odpowiada na telefon z zapytania.
       </BlogP>
-      <BlogProof note="Właściciel zgłosił 6+ zapytań od firm w niecałe 2 tygodnie od publikacji strony (stan na 26.10.2026)." />
+      <BlogProof />
       <BlogP>
-        To nie gwarancja Twojego wyniku - to dowód, że da się zbudować własne źródło obok poleceń.
+        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
+        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
+        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
+        gwarancja.
       </BlogP>
       <BlogP>
         Ustawienia profilu bez biura:{" "}
