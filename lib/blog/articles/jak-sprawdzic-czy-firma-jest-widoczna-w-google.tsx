@@ -1,4 +1,5 @@
 import { InlineLink } from "@/components/InlineLink";
+import AtbProofSentence from "@/components/blog/AtbProofSentence";
 import BlogCallout from "@/components/blog/BlogCallout";
 import BlogChecklist from "@/components/blog/BlogChecklist";
 import BlogCtaCard from "@/components/blog/BlogCtaCard";
@@ -218,6 +219,7 @@ export function Content() {
         Po sprawdzeniu: jedno zdjęcie sytuacji (mapa / wynik), lista fraz, notatka „jestem / nie
         ma mnie”. Z tym można iść na rozmowę o stronie albo o wizytówce - bez zgadywania.
       </BlogP>
+      <AtbProofSentence />
       <BlogP>
         Plan na 30 dni po teście: tydzień 1 - popraw profil albo załóż go; tydzień 2 - dodaj zdjęcia
         i usługi; tydzień 3 - poproś o 2-3 opinie po odbiorach; tydzień 4 - powtórz te same frazy i

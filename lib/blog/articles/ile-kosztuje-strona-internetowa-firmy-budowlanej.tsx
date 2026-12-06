@@ -3,6 +3,7 @@ import BlogCallout from "@/components/blog/BlogCallout";
 import BlogChecklist from "@/components/blog/BlogChecklist";
 import BlogCtaCard from "@/components/blog/BlogCtaCard";
 import { BlogP } from "@/components/blog/BlogProse";
+import AtbProofSentence from "@/components/blog/AtbProofSentence";
 import BlogSectionHeading from "@/components/blog/BlogSectionHeading";
 import BlogTable from "@/components/blog/BlogTable";
 import type { BlogPostMeta } from "@/lib/blog/types";
@@ -299,12 +300,7 @@ export function Content() {
         profilu i bez pomiaru to nie „niewidoczna inwestycja” - to niedokończone wdrożenie. Najpierw
         domknij checklistę widoczności, potem oceniaj zwrot.
       </BlogP>
-      <BlogP>
-        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
-        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
-        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
-        gwarancja.
-      </BlogP>
+      <AtbProofSentence />
       <BlogP>
         Podsumowanie decyzji zakupowej: wypisz zakres (usługi, miasta, wizytówka, pomiar), zbierz
         dwie-trzy wyceny na ten sam zakres, podstaw X i C do rachunku, dopytaj o domenę i pliki.

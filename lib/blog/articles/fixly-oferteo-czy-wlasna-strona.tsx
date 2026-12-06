@@ -3,6 +3,7 @@ import BlogCallout from "@/components/blog/BlogCallout";
 import BlogChecklist from "@/components/blog/BlogChecklist";
 import BlogCtaCard from "@/components/blog/BlogCtaCard";
 import { BlogP } from "@/components/blog/BlogProse";
+import AtbProofSentence from "@/components/blog/AtbProofSentence";
 import BlogSectionHeading from "@/components/blog/BlogSectionHeading";
 import BlogTable from "@/components/blog/BlogTable";
 import type { BlogPostMeta } from "@/lib/blog/types";
@@ -198,12 +199,7 @@ export function Content() {
         polecenia (jak dotychczas), portal tylko w lukach kalendarza. Gdy Google i opinie zaczną
         dawać telefony, ograniczasz punkty zamiast dokładać.
       </BlogP>
-      <BlogP>
-        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
-        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
-        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
-        gwarancja.
-      </BlogP>
+      <AtbProofSentence />
       <BlogP>
         Więcej o miksie źródeł:{" "}
         <InlineLink href="/blog/jak-pozyskac-zlecenia-budowlane">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   type RankDemoPhrase,
+  getBudowlaneProofCaption,
   stronyBudowlane,
 } from "@/lib/pages/strony-budowlane";
 import CountUp from "@/components/budowlane/CountUp";
@@ -244,7 +245,7 @@ export default function GoogleRankDemo() {
             ))}
           </ul>
         </div>
-        <p className="grd-caption">{stronyBudowlane.proofCaption}</p>
+        <p className="grd-caption">{getBudowlaneProofCaption()}</p>
       </div>
     );
   }
@@ -321,7 +322,7 @@ export default function GoogleRankDemo() {
         </ul>
       </div>
 
-      <p className="grd-caption">{stronyBudowlane.proofCaption}</p>
+      <p className="grd-caption">{getBudowlaneProofCaption()}</p>
       <p className="sr-only" aria-live="polite">
         {inView ? liveMessage : ""}
       </p>

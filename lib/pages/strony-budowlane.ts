@@ -47,8 +47,10 @@ export const stronyBudowlane = {
   ],
 
   proofHeading: "Dowód - firma budowlana z Opola",
-  proofCaption:
-    "Stan na 12.10.2026: Google, wyniki bezpłatne bez reklam, lokalizacja Opole. Zapytania: dane od właściciela firmy, stan na 26.10.2026.",
+  /** Rank check date shown in captions (DD.MM.YYYY). */
+  proofRankCheckedAt: "6.12.2026",
+  /** Lead inquiries date from the owner (DD.MM.YYYY). */
+  proofLeadsCheckedAt: "26.10.2026",
   proofUrl: "https://atb-bud.pl",
   proofUrlLabel: "atb-bud.pl",
 
@@ -61,10 +63,9 @@ export const stronyBudowlane = {
     },
     {
       query: "roboty budowlane opole",
-      position: 2,
+      position: 1,
       resultTitle: "ATB-BUD - Roboty budowlane Opole",
       resultUrl: "atb-bud.pl",
-      aboveLabel: "OLX",
     },
     {
       query: "kosztorysy budowlane opole",
@@ -81,8 +82,13 @@ export const stronyBudowlane = {
       count: 1,
     },
     {
-      title: "Pierwsza w odpowiedzi Google",
-      detail: "lista firm przy „nadzór inwestorski opole”",
+      title: "1. miejsce w Google",
+      detail: "roboty budowlane Opole",
+      count: 1,
+    },
+    {
+      title: "W odpowiedzi Google na górze wyników",
+      detail: "przy nadzorze i kosztorysach",
     },
     {
       title: "Wizytówka 5,0",
@@ -97,6 +103,20 @@ export const stronyBudowlane = {
       countSuffix: "+",
     },
   ] as ProofBadge[],
+
+  /** Compact badges for the in-article proof card. */
+  blogProofBadges: [
+    "1. miejsce - nadzór inwestorski Opole",
+    "1. miejsce - roboty budowlane Opole",
+    "3. - kosztorysy budowlane Opole",
+  ] as string[],
+
+  /**
+   * Shared ATB proof sentence for blog articles (C, E, F, A).
+   * Never call ATB-BUD a "klient".
+   */
+  atbProofSentence:
+    "Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony jest 1. w Google na „nadzór inwestorski opole” i „roboty budowlane opole” (stan na 6.12.2026, wyniki bezpłatne), a właściciel zgłosił co najmniej 6 zapytań od firm w niecałe 2 tygodnie od publikacji (stan na 26.10.2026). To przykład, nie gwarancja.",
 
   process: [
     {
@@ -177,3 +197,8 @@ export const stronyBudowlane = {
     { label: "Projekt przed płatnością", icon: "preview" as const },
   ],
 };
+
+export function getBudowlaneProofCaption() {
+  const c = stronyBudowlane;
+  return `Stan na ${c.proofRankCheckedAt}: Google, wyniki bezpłatne bez reklam, lokalizacja Opole. Zapytania: dane od właściciela firmy, stan na ${c.proofLeadsCheckedAt}.`;
+}

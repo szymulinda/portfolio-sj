@@ -1,4 +1,5 @@
 import { InlineLink } from "@/components/InlineLink";
+import AtbProofSentence from "@/components/blog/AtbProofSentence";
 import BlogCallout from "@/components/blog/BlogCallout";
 import BlogChecklist from "@/components/blog/BlogChecklist";
 import BlogCtaCard from "@/components/blog/BlogCtaCard";
@@ -274,6 +275,7 @@ export function Content() {
         Po 90 dniach powinieneś wiedzieć: które źródło daje umowy, które tylko zajęcie, i czy warto
         dokładać budżet płatny. Bez tej wiedzy „reklama firmy budowlanej” zostaje zgadywaniem.
       </BlogP>
+      <AtbProofSentence />
       <BlogTable caption="Typowe błędy reklamy firmy budowlanej">
         <thead>
           <tr>

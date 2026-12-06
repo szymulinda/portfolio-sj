@@ -4,6 +4,7 @@ import BlogChecklist from "@/components/blog/BlogChecklist";
 import BlogCtaCard from "@/components/blog/BlogCtaCard";
 import BlogProof from "@/components/blog/BlogProof";
 import { BlogP } from "@/components/blog/BlogProse";
+import AtbProofSentence from "@/components/blog/AtbProofSentence";
 import BlogSectionHeading from "@/components/blog/BlogSectionHeading";
 import BlogTable from "@/components/blog/BlogTable";
 import type { BlogPostMeta } from "@/lib/blog/types";
@@ -283,12 +284,7 @@ export function Content() {
         jednak startu: materiały, spójne dane, ktoś kto odpowiada na telefon z zapytania.
       </BlogP>
       <BlogProof />
-      <BlogP>
-        Przykład: firma budowlana z Opola (ATB-BUD) po publikacji nowej strony była 1. w Google na
-        „nadzór inwestorski opole” (stan na 12.10.2026, wyniki bezpłatne), a właściciel zgłosił co
-        najmniej 6 zapytań od firm w niecałe 2 tygodnie (stan na 26.10.2026). To przykład, nie
-        gwarancja.
-      </BlogP>
+      <AtbProofSentence />
       <BlogP>
         Ustawienia profilu bez biura:{" "}
         <InlineLink href="/blog/wizytowka-google-firma-budowlana">
