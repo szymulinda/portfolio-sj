@@ -8,7 +8,7 @@ import { polityka } from "@/lib/pages/polityka";
 export const metadata = pageMetadata({
   title: "Polityka prywatności",
   description:
-    "Jakie dane zbiera szymonjurkun.pl, w jakim celu i jakie masz prawa. Formularz kontaktowy, bez ciasteczek i analityki.",
+    "Jakie dane zbiera szymonjurkun.pl, w jakim celu i jakie masz prawa. Formularz kontaktowy i zbiorcze statystyki bez ciasteczek.",
   path: "/polityka-prywatnosci",
 });
 

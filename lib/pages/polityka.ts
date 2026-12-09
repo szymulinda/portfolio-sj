@@ -1,5 +1,5 @@
 export const polityka = {
-  updated: "6.12.2026",
+  updated: "9.12.2026",
   sections: [
     {
       heading: "1. Administrator danych",
@@ -11,7 +11,7 @@ export const polityka = {
       heading: "2. Jakie dane zbieram",
       paragraphs: [
         "Przez formularz kontaktowy: imię, adres e-mail i treść wiadomości. Przez formularz sprawdzenia firmy budowlanej: imię, telefon, opcjonalnie nazwa firmy, miasto, branża, informacja o stronie oraz źródło zgłoszenia. Dodatkowo serwer zapisuje adres IP oraz standardowe logi dostępowe, co jest konieczne do zapewnienia bezpieczeństwa serwisu.",
-        "Serwis nie korzysta z plików cookies ani narzędzi analitycznych.",
+        "Serwis nie korzysta z plików cookies. Statystyki odwiedzin zbieram narzędziem Umami na własnym serwerze (stats.szymonjurkun.pl): bez cookies, bez danych osobowych, w formie zbiorczej (np. liczba wejść, kliknięcia w telefon, wysłane formularze).",
       ],
     },
     {
