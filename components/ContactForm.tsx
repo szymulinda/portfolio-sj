@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackBudowlane } from "@/lib/budowlane-analytics";
 import Button from "@/components/Button";
 import { contact } from "@/lib/content";
 import { InlineLink } from "@/components/InlineLink";
@@ -58,6 +59,7 @@ export default function ContactForm() {
 
       if (response.ok) {
         setStatus("success");
+        trackBudowlane("formularz-kontakt-wyslany", { strona: window.location.pathname });
         return;
       }
 
@@ -127,7 +129,11 @@ export default function ContactForm() {
       {status === "error" ? (
         <p className="body-copy" role="alert">
           Coś poszło nie tak. Zadzwoń:{" "}
-          <a href={`tel:${PHONE_TEL}`} className="underline underline-offset-4">
+          <a
+            href={`tel:${PHONE_TEL}`}
+            className="underline underline-offset-4"
+            onClick={() => trackBudowlane("telefon", { miejsce: "kontakt-blad" })}
+          >
             {PHONE_DISPLAY}
           </a>
         </p>

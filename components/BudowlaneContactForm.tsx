@@ -98,7 +98,10 @@ export default function BudowlaneContactForm({
   }
 
   function onNext() {
-    if (!validateStep(step)) return;
+    if (!validateStep(step)) {
+      trackBudowlane("formularz-blad", { krok: step, miejsce: zrodlo });
+      return;
+    }
     if (step < 3) goToStep((step + 1) as 2 | 3);
   }
 
@@ -108,7 +111,10 @@ export default function BudowlaneContactForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!validateStep(3)) return;
+    if (!validateStep(3)) {
+      trackBudowlane("formularz-blad", { krok: 3, miejsce: zrodlo });
+      return;
+    }
 
     if (botField.trim()) {
       setStatus("success");
@@ -140,12 +146,13 @@ export default function BudowlaneContactForm({
 
       if (response.ok) {
         setStatus("success");
-        trackBudowlane(
-          "formularz-wyslany",
-          zrodlo === "landing"
-            ? undefined
-            : { miejsce: zrodlo, ...(slug ? { slug } : {}) }
-        );
+        trackBudowlane("formularz-wyslany", {
+          miejsce: zrodlo,
+          ...(slug ? { slug } : {}),
+          branza: trade === "Inne" ? "inne" : trade,
+          strona_www: hasWebsite,
+          firma_podana: firmName.trim() ? "tak" : "nie",
+        });
         return;
       }
 
@@ -432,7 +439,11 @@ export default function BudowlaneContactForm({
       {status === "error" ? (
         <p className="body-copy mt-6" role="alert">
           Coś poszło nie tak. Zadzwoń:{" "}
-          <a href={`tel:${PHONE_TEL}`} className="underline underline-offset-4">
+          <a
+            href={`tel:${PHONE_TEL}`}
+            className="underline underline-offset-4"
+            onClick={() => trackBudowlane("telefon", { miejsce: "formularz-blad" })}
+          >
             {PHONE_DISPLAY}
           </a>
         </p>

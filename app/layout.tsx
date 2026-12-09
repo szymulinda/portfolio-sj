@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { fraunces, ibmPlexSans } from "@/lib/fonts";
 import { site } from "@/lib/content";
 import { ogImage } from "@/lib/metadata";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );
