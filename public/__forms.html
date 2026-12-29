@@ -25,5 +25,29 @@
       <input name="email" type="text" />
       <textarea name="message"></textarea>
     </form>
+
+    <form name="zlecenia-start" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="zlecenia-start" />
+      <input name="bot-field" />
+      <input name="imie" type="text" />
+      <input name="nazwisko" type="text" />
+      <input name="firma" type="text" />
+      <input name="telefon" type="text" />
+      <input name="email" type="email" />
+      <input name="zgoda_warunki" type="text" />
+      <input name="zgoda_whatsapp" type="text" />
+      <input name="terms_version" type="text" />
+      <input name="czas_wyslania" type="text" />
+      <input name="ref" type="text" />
+    </form>
+
+    <form name="zlecenia-rozmowa" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="zlecenia-rozmowa" />
+      <input name="bot-field" />
+      <input name="imie" type="text" />
+      <input name="telefon" type="text" />
+      <input name="termin_iso" type="text" />
+      <input name="zrodlo" type="text" />
+    </form>
   </body>
 </html>
