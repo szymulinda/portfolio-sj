@@ -67,7 +67,7 @@ export default function ZleceniaMainPage() {
           >
             <h1
               style={{
-                fontSize: "clamp(28px, 3.4vw, 44px)",
+                fontSize: "clamp(28px, 3.8vw, 48px)",
                 fontWeight: 800,
                 lineHeight: 1.12,
                 maxWidth: "980px",
@@ -88,7 +88,7 @@ export default function ZleceniaMainPage() {
               </span>
             </h1>
 
-            <div style={{ marginTop: "28px", maxWidth: "640px", marginLeft: "auto", marginRight: "auto" }}>
+            <div style={{ marginTop: "28px", maxWidth: "720px", marginLeft: "auto", marginRight: "auto" }}>
               <ZleceniaVideo variant="main" strona="/zlecenia-z-google" />
             </div>
 
