@@ -1,7 +1,8 @@
 export const PRICE = 990;
 export const STRIPE_URL = "https://buy.stripe.com/6oU4gB4ZL9cJ0HIdy45c400";
-export const PHONE = "";
-export const WHATSAPP_URL = "";
+export const PHONE = "+48693720677";
+export const PHONE_DISPLAY = "693 720 677";
+export const WHATSAPP_URL = "https://wa.me/48693720677";
 export const VIDEO_URL = "";
 export const VIDEO_URL_VERTICAL = "";
 export const VIDEO_POSTER = "/szymon-portret.webp";
@@ -9,6 +10,20 @@ export const SLOTS_URL = "";
 export const BOOKING_FALLBACK_URL = "";
 export const TERMS_VERSION = "2027-01-v1";
 export const SHOW_PANEL_FEATURES = true;
+
+export const BLOCKED_DATES: readonly string[] = [
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-06",
+  "2027-03-29",
+  "2027-05-03",
+  "2027-05-27",
+  "2027-08-15",
+  "2027-11-01",
+  "2027-11-11",
+  "2027-12-24",
+  "2027-12-31",
+];
 
 export const WARUNKI_PLACEHOLDER = "Treść w przygotowaniu.";
 export const CONTACT_EMAIL = "kontakt@szymonjurkun.pl";
@@ -189,7 +204,7 @@ export const ZLECENIA_COPY = {
   main: {
     headerCta: "Umów rozmowę",
     h1Before:
-      "Więcej zleceń z Google dla firm budowlanych: strona, wizytówka i opinie za",
+      "Więcej zleceń z Google dla firm budowlanych: strona, wizytówka i opinie\u00A0za",
     h1Accent: `${PRICE} zł miesięcznie 👇`,
     unmuteLabel: "Kliknij, żeby włączyć dźwięk",
     step1Prefix: "Krok 1:",

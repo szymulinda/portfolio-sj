@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { ZLECENIA_COPY } from "@/lib/zlecenia-config";
 import { ZleceniaLogo } from "@/components/zlecenia/ZleceniaLogo";
 import { ZleceniaFooter } from "@/components/zlecenia/ZleceniaFooter";
-import { ZleceniaBooking } from "@/components/zlecenia/ZleceniaBooking";
+import {
+  ZleceniaBooking,
+  ZleceniaBookingSkeleton,
+} from "@/components/zlecenia/ZleceniaBooking";
 
 export const metadata: Metadata = {
   title: "Umów bezpłatną rozmowę - Zlecenia z Google",
@@ -63,7 +66,7 @@ export default function ZleceniaRozmowaPage() {
           {r.subtitle}
         </p>
 
-        <Suspense fallback={null}>
+        <Suspense fallback={<ZleceniaBookingSkeleton />}>
           <ZleceniaBooking />
         </Suspense>
       </main>

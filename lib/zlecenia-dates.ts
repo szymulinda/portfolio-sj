@@ -1,4 +1,4 @@
-import { TIMEZONE } from "@/lib/zlecenia-config";
+import { BLOCKED_DATES, TIMEZONE } from "@/lib/zlecenia-config";
 
 const WEEKDAY_FULL_PL: Record<number, string> = {
   0: "niedziela",
@@ -178,15 +178,30 @@ export function buildDayOption(
   };
 }
 
-/** Returns the 3 nearest Mon-Thu days starting from tomorrow in Europe/Warsaw. */
-export function getUpcomingMonThuDays(now: Date = new Date()): BookingDayOption[] {
+export function isBlockedDate(
+  dateKey: string,
+  blockedDates: readonly string[] = BLOCKED_DATES,
+): boolean {
+  return blockedDates.includes(dateKey);
+}
+
+/** Returns the 3 nearest Mon-Thu days starting from tomorrow in Europe/Warsaw, skipping blocked dates. */
+export function getUpcomingMonThuDays(
+  now: Date = new Date(),
+  blockedDates: readonly string[] = BLOCKED_DATES,
+): BookingDayOption[] {
   const todayKey = getWarsawParts(now).dateKey;
+  const blockedSet = new Set(blockedDates);
   const result: BookingDayOption[] = [];
 
-  for (let offset = 1; offset <= 14 && result.length < 3; offset += 1) {
+  for (let offset = 1; offset <= 60 && result.length < 3; offset += 1) {
     const candidate = addDaysToDateKey(todayKey, offset);
     // 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu
-    if (candidate.weekday >= 1 && candidate.weekday <= 4) {
+    if (
+      candidate.weekday >= 1 &&
+      candidate.weekday <= 4 &&
+      !blockedSet.has(candidate.dateKey)
+    ) {
       result.push(buildDayOption(candidate.dateKey, todayKey));
     }
   }

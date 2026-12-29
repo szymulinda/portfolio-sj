@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FormEvent, useEffect, useId, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  BLOCKED_DATES,
   BOOKING_FALLBACK_URL,
   SLOTS_URL,
   WHATSAPP_URL,
@@ -16,6 +17,7 @@ import {
   formatTerminWarsaw,
   getUpcomingMonThuDays,
   getWarsawParts,
+  isBlockedDate,
 } from "@/lib/zlecenia-dates";
 import { trackBudowlane } from "@/lib/budowlane-analytics";
 import {
@@ -37,6 +39,54 @@ type BookingErrors = {
   telefon?: string;
 };
 
+const SKELETON_DAYS = [0, 1, 2];
+const SKELETON_TIMES = [0, 1, 2, 3, 4, 5, 6, 7];
+
+export function ZleceniaBookingSkeleton() {
+  const hasSlotsUrl = SLOTS_URL.trim().length > 0;
+
+  return (
+    <div
+      style={{
+        backgroundColor: "#FFFFFF",
+        borderRadius: "24px",
+        padding: "clamp(16px, 3vw, 32px)",
+        boxShadow: "0 16px 50px rgba(15, 15, 15, 0.08)",
+        textAlign: "left",
+        marginTop: "28px",
+      }}
+    >
+      {!hasSlotsUrl ? (
+        <p
+          style={{
+            margin: "0 0 18px",
+            fontSize: "14px",
+            color: "#52525B",
+          }}
+        >
+          {ZLECENIA_COPY.rozmowa.staticSlotsNote}
+        </p>
+      ) : null}
+      <div aria-busy="true" aria-label="Ładowanie terminów">
+        <div className="zlecenia-day-grid" aria-hidden="true">
+          {SKELETON_DAYS.map((idx) => (
+            <div key={idx} className="zlecenia-day-skeleton" />
+          ))}
+        </div>
+        <div
+          className="zlecenia-time-grid"
+          style={{ marginTop: "16px" }}
+          aria-hidden="true"
+        >
+          {SKELETON_TIMES.map((idx) => (
+            <div key={idx} className="zlecenia-time-skeleton" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function buildStaticSlotsByDay(
   days: BookingDayOption[],
 ): Record<string, SlotItem[]> {
@@ -56,17 +106,11 @@ export function ZleceniaBooking() {
   const formId = useId();
   const hasSlotsUrl = SLOTS_URL.trim().length > 0;
 
-  const [days, setDays] = useState<BookingDayOption[]>(() =>
-    getUpcomingMonThuDays(),
-  );
-  const [slotsByDay, setSlotsByDay] = useState<Record<string, SlotItem[]>>(() =>
-    buildStaticSlotsByDay(getUpcomingMonThuDays()),
-  );
-  const [selectedDayKey, setSelectedDayKey] = useState<string>(
-    () => getUpcomingMonThuDays()[0]?.dateKey ?? "",
-  );
+  const [days, setDays] = useState<BookingDayOption[]>([]);
+  const [slotsByDay, setSlotsByDay] = useState<Record<string, SlotItem[]>>({});
+  const [selectedDayKey, setSelectedDayKey] = useState<string>("");
   const [selectedSlotIso, setSelectedSlotIso] = useState<string>("");
-  const [loadingRemote, setLoadingRemote] = useState(hasSlotsUrl);
+  const [ready, setReady] = useState(false);
   const [remoteFailed, setRemoteFailed] = useState(false);
 
   const [imie, setImie] = useState("");
@@ -77,11 +121,22 @@ export function ZleceniaBooking() {
   const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
+
     if (!hasSlotsUrl) {
-      return;
+      queueMicrotask(() => {
+        if (cancelled) return;
+        const freshDays = getUpcomingMonThuDays(new Date(), BLOCKED_DATES);
+        setDays(freshDays);
+        setSlotsByDay(buildStaticSlotsByDay(freshDays));
+        setSelectedDayKey(freshDays[0]?.dateKey ?? "");
+        setReady(true);
+      });
+      return () => {
+        cancelled = true;
+      };
     }
 
-    let cancelled = false;
     async function loadRemoteSlots() {
       try {
         const res = await fetch(SLOTS_URL);
@@ -97,6 +152,7 @@ export function ZleceniaBooking() {
           const parsed = new Date(entry.start);
           if (Number.isNaN(parsed.getTime())) continue;
           const p = getWarsawParts(parsed);
+          if (isBlockedDate(p.dateKey, BLOCKED_DATES)) continue;
           const timeLabel = `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
           if (!grouped[p.dateKey]) grouped[p.dateKey] = [];
           grouped[p.dateKey].push({ iso: entry.start, timeLabel });
@@ -115,12 +171,12 @@ export function ZleceniaBooking() {
           setSlotsByDay(grouped);
           setSelectedDayKey(nextDays[0]?.dateKey ?? "");
           setSelectedSlotIso("");
-          setLoadingRemote(false);
+          setReady(true);
         }
       } catch {
         if (!cancelled) {
           setRemoteFailed(true);
-          setLoadingRemote(false);
+          setReady(true);
         }
       }
     }
@@ -249,9 +305,30 @@ export function ZleceniaBooking() {
             <ArrowRightIcon size={22} />
           </a>
         </div>
+      ) : !ready ? (
+        <div aria-busy="true" aria-label="Ładowanie terminów">
+          <div className="zlecenia-day-grid" aria-hidden="true">
+            {SKELETON_DAYS.map((idx) => (
+              <div key={idx} className="zlecenia-day-skeleton" />
+            ))}
+          </div>
+          <div
+            className="zlecenia-time-grid"
+            style={{ marginTop: "16px" }}
+            aria-hidden="true"
+          >
+            {SKELETON_TIMES.map((idx) => (
+              <div key={idx} className="zlecenia-time-skeleton" />
+            ))}
+          </div>
+        </div>
       ) : (
         <>
-          <div className="zlecenia-day-grid" role="group" aria-label="Wybierz dzień">
+          <div
+            className="zlecenia-day-grid"
+            role="group"
+            aria-label="Wybierz dzień"
+          >
             {days.map((day) => {
               const isSelected = selectedDayKey === day.dateKey;
               return (
@@ -271,7 +348,9 @@ export function ZleceniaBooking() {
                   >
                     {day.labelTop}
                   </span>
-                  <span style={{ fontWeight: 500, fontSize: "14px", lineHeight: 1.2 }}>
+                  <span
+                    style={{ fontWeight: 500, fontSize: "14px", lineHeight: 1.2 }}
+                  >
                     {day.labelBottom}
                   </span>
                 </button>
@@ -285,26 +364,20 @@ export function ZleceniaBooking() {
             role="group"
             aria-label="Wybierz godzinę"
           >
-            {loadingRemote ? (
-              <p style={{ color: "#52525B", fontSize: "15px", margin: "8px 0" }}>
-                Ładowanie terminów...
-              </p>
-            ) : (
-              activeSlots.map((slot) => {
-                const isSelected = selectedSlotIso === slot.iso;
-                return (
-                  <button
-                    key={slot.iso}
-                    type="button"
-                    className="zlecenia-time-btn"
-                    aria-pressed={isSelected}
-                    onClick={() => handleSlotSelect(slot)}
-                  >
-                    {slot.timeLabel}
-                  </button>
-                );
-              })
-            )}
+            {activeSlots.map((slot) => {
+              const isSelected = selectedSlotIso === slot.iso;
+              return (
+                <button
+                  key={slot.iso}
+                  type="button"
+                  className="zlecenia-time-btn"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSlotSelect(slot)}
+                >
+                  {slot.timeLabel}
+                </button>
+              );
+            })}
           </div>
 
           {selectedSlotIso && formattedSelectedTermin ? (
@@ -383,14 +456,23 @@ export function ZleceniaBooking() {
                     aria-invalid={Boolean(errors.imie)}
                   />
                   {errors.imie ? (
-                    <p style={{ color: "#E8500E", fontSize: "14px", margin: "6px 0 0" }}>
+                    <p
+                      style={{
+                        color: "#E8500E",
+                        fontSize: "14px",
+                        margin: "6px 0 0",
+                      }}
+                    >
                       {errors.imie}
                     </p>
                   ) : null}
                 </div>
 
                 <div>
-                  <label htmlFor={`${formId}-telefon`} className="zlecenia-label">
+                  <label
+                    htmlFor={`${formId}-telefon`}
+                    className="zlecenia-label"
+                  >
                     Telefon (WhatsApp)
                   </label>
                   <input
@@ -411,7 +493,13 @@ export function ZleceniaBooking() {
                     aria-invalid={Boolean(errors.telefon)}
                   />
                   {errors.telefon ? (
-                    <p style={{ color: "#E8500E", fontSize: "14px", margin: "6px 0 0" }}>
+                    <p
+                      style={{
+                        color: "#E8500E",
+                        fontSize: "14px",
+                        margin: "6px 0 0",
+                      }}
+                    >
                       {errors.telefon}
                     </p>
                   ) : null}
@@ -491,7 +579,9 @@ export function ZleceniaBooking() {
                 objectPosition: "50% 20%",
               }}
             />
-            <span style={{ fontWeight: 700, fontSize: "17px", color: "#0F0F0F" }}>
+            <span
+              style={{ fontWeight: 700, fontSize: "17px", color: "#0F0F0F" }}
+            >
               {ZLECENIA_COPY.rozmowa.whatsappTitle}
             </span>
           </div>

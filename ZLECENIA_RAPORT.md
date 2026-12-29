@@ -1,72 +1,60 @@
-# Raport wdrożenia: Zlecenia z Google
+# Raport poprawek po review: Zlecenia z Google
 
-Gałąź: `zlecenia-z-google` (utworzona od `main`, bez pusha i bez merge do `main`, bez zmian w `netlify.toml`, `app/sitemap.ts` i `package.json`).
+Gałąź: `zlecenia-z-google` (push wyłącznie na `zlecenia-z-google`, bez `main`, bez zmian w `netlify.toml`, bez nowych zależności npm, wyłącznie krótkie myślniki `-`).
 
-## 1. Lista nowych i zmienionych plików
+## 1. Zmiany w punktach 1-6
 
-### Pliki zmienione
-- `public/__forms.html` - dopisane ukryte formularze Netlify `zlecenia-start` oraz `zlecenia-rozmowa`.
+1. **Nagłówek MAIN na telefonie**
+   - W `lib/zlecenia-config.ts` w `ZLECENIA_COPY.main.h1Before` wstawiono twardą spację przed słowem "za": `...wizytówka i opinie\u00A0za`.
+   - Na 390 px słowo "za" pozostaje w jednej linii ze słowem "opinie".
 
-### Pliki nowe
-- `content/warunki-zlecenia.md` - treść robocza: `Treść w przygotowaniu.`
-- `lib/zlecenia-config.ts` - pojedynczy plik konfiguracyjny z ceną, linkiem Stripe, pustymi polami opcjonalnymi, opiniami 1:1, listą korzyści, krokami, FAQ oraz tekstami.
-- `lib/zlecenia-dates.ts` - obliczanie 3 najbliższych dni pn-czw i formatowanie terminów w strefie `Europe/Warsaw`.
-- `lib/zlecenia-terms.ts` - serwerowy odczyt `content/warunki-zlecenia.md` podczas builda i sprawdzanie obecności `public/zlecenia/google.svg`.
-- `app/zlecenia-z-google/layout.tsx` - osobny layout z fontem Plus Jakarta Sans (`latin`, `latin-ext`, wagi 400-800) oraz `robots: noindex, nofollow`.
-- `app/zlecenia-z-google/zlecenia.css` - style izolowane dla podstron oferty (`.zlecenia-root`, `.cta`, `.cta-pulse`, akordeon, kalendarz, pasek mobilny, `prefers-reduced-motion`).
-- `app/zlecenia-z-google/page.tsx` - strona główna oferty (MAIN).
-- `app/zlecenia-z-google/film/page.tsx` - krótka strona z filmem (FILM).
-- `app/zlecenia-z-google/start/page.tsx` - zapis z płatnością (START).
-- `app/zlecenia-z-google/rozmowa/page.tsx` - wybór terminu rozmowy (ROZMOWA).
-- `app/zlecenia-z-google/dziekuje/page.tsx` - potwierdzenie po płatności.
-- `app/zlecenia-z-google/umowione/page.tsx` - potwierdzenie po wyborze terminu z parametrem `?termin=`.
-- `app/zlecenia-z-google/warunki/page.tsx` - strona warunków czytająca `content/warunki-zlecenia.md` (max szerokość 720 px).
-- `components/zlecenia/ZleceniaIcons.tsx` - ikony SVG i faliste przerywane linie łączące kroki.
-- `components/zlecenia/ZleceniaLogo.tsx` - logo tekstowe `szymon jurkun.`.
-- `components/zlecenia/ZleceniaFooter.tsx` - stopka dla wszystkich podstron oferty.
-- `components/zlecenia/ZleceniaReviews.tsx` - dwie karty opinii z gwiazdkami i fallbackiem napisu `Google`.
-- `components/zlecenia/ZleceniaFeatureList.tsx` - lista korzyści z kółkami z ptaszkiem (z obsługą `SHOW_PANEL_FEATURES`).
-- `components/zlecenia/ZleceniaTrackedLink.tsx` - linki CTA z pomiarem `trackBudowlane`.
-- `components/zlecenia/ZleceniaVideo.tsx` - wspólny komponent wideo (autoplay muted, unmute, wersja pionowa mobilna, poster fallback i progi 25/50/75/end).
-- `components/zlecenia/ZleceniaFaq.tsx` - akordeon pytań z pomiarem `zlecenia_faq_open`.
-- `components/zlecenia/ZleceniaStartForm.tsx` - formularz Netlify `zlecenia-start`, blokada przycisku płatności i przekierowanie Stripe.
-- `components/zlecenia/ZleceniaBooking.tsx` - wybór dnia/godziny (`Europe/Warsaw`), formularz Netlify `zlecenia-rozmowa` i przekierowanie na `/zlecenia-z-google/umowione`.
-- `components/zlecenia/ZleceniaUmowioneSlot.tsx` - odczyt i formatowanie `?termin=` w strefie `Europe/Warsaw`.
-- `zlecenia_zrzuty/*.png` - 14 zrzutów ekranu (7 stron x 2 szerokości: 390 px i 1440 px).
-- `ZLECENIA_RAPORT.md` - niniejszy raport.
+2. **Daty i `ref` po załadowaniu strony (bez wypiekania przy buildzie)**
+   - `components/zlecenia/ZleceniaBooking.tsx` + `app/zlecenia-z-google/rozmowa/page.tsx`: dni i godziny liczone wyłącznie po zamontowaniu w `useEffect` (w statycznym HTML renderuje się szary szkielet 3 kafli dni + 8 kafli godzin o tych samych wymiarach, `ZleceniaBookingSkeleton`, więc układ nie skacze).
+   - `components/zlecenia/ZleceniaStartForm.tsx`: `ref` (10 znaków alfanumerycznych) generowany w `useEffect` po zamontowaniu (w statycznym HTML `value=""`); przycisk płatności jest aktywny dopiero po wygenerowaniu `ref` (a gdy warunki to `"Treść w przygotowaniu."`, pozostaje całkowicie zablokowany jako `"Zapisy ruszają wkrótce"`).
 
-## 2. Wynik `npm run build` i `npm run lint`
+3. **Dni wolne w wyborze terminu (`BLOCKED_DATES`)**
+   - W `lib/zlecenia-config.ts` dodano `BLOCKED_DATES`: `2026-12-31`, `2027-01-01`, `2027-01-06`, `2027-03-29`, `2027-05-03`, `2027-05-27`, `2027-08-15`, `2027-11-01`, `2027-11-11`, `2027-12-24`, `2027-12-31`.
+   - `lib/zlecenia-dates.ts` (`getUpcomingMonThuDays`) pomija daty z `BLOCKED_DATES` i dobiera kolejne dni pn-czw, utrzymując 3 pozycje.
+   - `components/zlecenia/ZleceniaBooking.tsx` filtruje tą samą listą również terminy z `SLOTS_URL`.
+   - Zweryfikowano na żywo dla daty `2026-12-29`: `2026-12-31` został pominięty, a lista dni pokazuje: `Jutro / śr. 30.12`, `Poniedziałek / 04.01`, `Wtorek / 05.01`.
 
-- `npm run build`: ZAKOŃCZONY SUKCESEM (exit code 0, Next.js 16.3.3 Turbopack, TypeScript OK, wszystkie 7 tras `/zlecenia-z-google*` wygenerowane statycznie bez błędów).
-- `npx eslint app/zlecenia-z-google components/zlecenia lib/zlecenia-config.ts lib/zlecenia-dates.ts lib/zlecenia-terms.ts`: 0 błędów, 0 ostrzeżeń.
-- `npm run lint` (całe repozytorium): 9 błędów i 1 ostrzeżenie, wyłącznie w istniejących, niezmienianych plikach spoza tego zadania (`components/GoogleRankDemo.tsx`, `components/blog/BlogStickyBar.tsx`, `components/budowlane/BudowlaneFormContext.tsx`, `components/budowlane/CountUp.tsx`, `components/budowlane/StickyMobileCta.tsx`, `lib/blog/posts.ts`).
+4. **Strona `/zlecenia-z-google/warunki` - pełny Markdown (elementy React, bez `dangerouslySetInnerHTML`)**
+   - Dodano moduł `lib/zlecenia-markdown.tsx` i podpięto go w `app/zlecenia-z-google/warunki/page.tsx` ze stylami w `app/zlecenia-z-google/zlecenia.css`.
+   - Obsługiwane elementy: `#`, `##`, `###` (19 px, 800), listy numerowane `1.` z podpunktami wciętymi o 4 spacje (numerowanymi i punktowanymi), listy punktowane `-`, `**pogrubienia**`, podkreślone `[linki](url)` z walidacją protokołu, tabele pipe (`| a | b |`) z liniami `#E4E4E7` i poziomym przewijaniem na telefonie oraz cytaty `> `. Tekst bazowy: 16 px `#3F3F46`.
+   - Przeprowadzono test z tymczasową treścią zawierającą wszystkie elementy (`zlecenia_zrzuty/warunki-test-390.png` i `zlecenia_zrzuty/warunki-test-1440.png`), a następnie przywrócono dokładnie `"Treść w przygotowaniu."` w `content/warunki-zlecenia.md` i zweryfikowano, że przycisk płatności na `/zlecenia-z-google/start` nadal jest zablokowany (`disabled`, `"Zapisy ruszają wkrótce"`).
 
-## 3. Zrzuty wszystkich 7 stron (390 px i 1440 px)
+5. **Telefon i WhatsApp**
+   - W `lib/zlecenia-config.ts` wpisano:
+     - `PHONE = "+48693720677"` (`PHONE_DISPLAY = "693 720 677"`)
+     - `WHATSAPP_URL = "https://wa.me/48693720677"`
+   - Potwierdzono obecność przycisku `"Zadzwoń"` (`href="tel:+48693720677"`) w dolnym pasku MAIN na 390 px oraz wiersza z przyciskiem `"Napisz do mnie na WhatsAppie"` (`href="https://wa.me/48693720677"`) na `/zlecenia-z-google/rozmowa`.
 
-Wszystkie zrzuty zapisane w folderze `zlecenia_zrzuty/` (każda strona: HTTP 200, 0 błędów w konsoli, brak poziomego przepełnienia na 390 px i 1440 px, załadowany font Plus Jakarta Sans, brak `BudowlaneHeader` i `BudowlaneFooter`):
+6. **Polityka prywatności - nowa sekcja**
+   - W `lib/pages/polityka.ts` zmieniono `updated` na `"29.12.2026"` oraz dodano sekcję `id: "zlecenia-z-google"` (`"Zapis i płatność za usługę Zlecenia z Google"`, 5 akapitów 1:1) bezpośrednio po sekcji `"Formularze w reklamach na Facebooku i Instagramie"`.
 
-- `/zlecenia-z-google`: `zlecenia_zrzuty/main-390.png`, `zlecenia_zrzuty/main-1440.png`
-- `/zlecenia-z-google/film`: `zlecenia_zrzuty/film-390.png`, `zlecenia_zrzuty/film-1440.png`
-- `/zlecenia-z-google/start`: `zlecenia_zrzuty/start-390.png`, `zlecenia_zrzuty/start-1440.png`
-- `/zlecenia-z-google/rozmowa`: `zlecenia_zrzuty/rozmowa-390.png`, `zlecenia_zrzuty/rozmowa-1440.png`
-- `/zlecenia-z-google/dziekuje`: `zlecenia_zrzuty/dziekuje-390.png`, `zlecenia_zrzuty/dziekuje-1440.png`
-- `/zlecenia-z-google/umowione?termin=2027-01-12T17:30:00%2B01:00`: `zlecenia_zrzuty/umowione-390.png`, `zlecenia_zrzuty/umowione-1440.png`
-- `/zlecenia-z-google/warunki`: `zlecenia_zrzuty/warunki-390.png`, `zlecenia_zrzuty/warunki-1440.png`
+## 2. Wynik `npm run build` i ESLint dla zmienionych plików
 
-## 4. Test formularzy
+- `npx eslint app/zlecenia-z-google components/zlecenia lib/zlecenia-config.ts lib/zlecenia-dates.ts lib/zlecenia-terms.ts lib/zlecenia-markdown.tsx lib/pages/polityka.ts`: **0 błędów, 0 ostrzeżeń** (exit code 0).
+- `npm run build`: **sukces** (exit code 0, Next.js 16.3.3 Turbopack, TypeScript OK, wszystkie 35 tras wygenerowane bez błędów).
 
-- `public/__forms.html`: obecne oba formularze `zlecenia-start` (pola: `form-name`, `bot-field`, `imie`, `nazwisko`, `firma`, `telefon`, `email`, `zgoda_warunki`, `zgoda_whatsapp`, `terms_version`, `czas_wyslania`, `ref`) oraz `zlecenia-rozmowa` (pola: `form-name`, `bot-field`, `imie`, `telefon`, `termin_iso`, `zrodlo`).
-- Blokada płatności na `/zlecenia-z-google/start`: potwierdzono w działającej aplikacji, że dopóki `content/warunki-zlecenia.md` zawiera `"Treść w przygotowaniu."`, przycisk ma stan `disabled`, kolor tła `#D4D4D8` (`rgb(212, 212, 216)`), brak animacji, napis `"Zapisy ruszają wkrótce"` i formularz nie wysyła danych. Sprawdzanie odbywa się serwerowo przy buildzie (`isWarunkiReady()`).
-- Adres Stripe po wpisaniu testowego e-maila `jan.test@firma.pl` (przykładowy 10-znakowy `ref`: `A1B2C3D4E5`, bez dokonywania płatności):
-  `https://buy.stripe.com/6oU4gB4ZL9cJ0HIdy45c400?prefilled_email=jan.test%40firma.pl&client_reference_id=A1B2C3D4E5&locale=pl`
-- Formularz `/zlecenia-z-google/rozmowa`: zweryfikowano wybór 3 najbliższych dni pn-czw od jutra, 8 godzin `16:00-19:30`, wysyłkę `POST /__forms.html` z `form-name=zlecenia-rozmowa` oraz `zrodlo=meta` (z `utm_source`) i przekierowanie na `/zlecenia-z-google/umowione?termin=...` z formatowaniem w strefie `Europe/Warsaw` (np. `wtorek 12.01, 17:30`).
+## 3. Wynik testu hydracji (produkcja `next start`)
 
-## 5. Potwierdzenie noindex, sitemap i gałęzi
+- Statyczny HTML z serwera:
+  - `/zlecenia-z-google/rozmowa`: zawiera szkielet `.zlecenia-day-skeleton` i `.zlecenia-time-skeleton`, brak dat wypieczonych przy buildzie (`rozmowa_has_skeleton: true`, `rozmowa_has_no_baked_dates: true`).
+  - `/zlecenia-z-google/start`: ukryte pole `ref` w statycznym HTML jest puste (`value=""`), a po zamontowaniu w przeglądarce otrzymuje losowy 10-znakowy identyfikator alfanumeryczny (np. `vAQJxb3Xs8`).
+- Konsola przeglądarki (Playwright Chromium, `npm run start`, sprawdzone strony: `main-390`, `main-1440`, `rozmowa-390`, `rozmowa-1440`, `start-390`, `start-1440`, `warunki-390`, `warunki-1440`, `polityka-390`):
+  - **0 ostrzeżeń w konsoli** (w tym 0 ostrzeżeń o hydracji React).
+  - **0 błędów w konsoli** i **0 błędów strony (`pageerror`)**.
+  - **0 poziomego przepełnienia** na każdym z widoków.
 
-- `meta[name="robots"]`: zweryfikowano wartość `noindex, nofollow` na wszystkich 7 stronach.
-- `/sitemap.xml`: zweryfikowano brak jakiegokolwiek wpisu `zlecenia-z-google`.
-- Gałąź i push: wszystkie commity i push wyłącznie na gałąź `zlecenia-z-google`; gałąź `main` oraz plik `netlify.toml` pozostały nietknięte.
+## 4. Zrzuty ekranu (`zlecenia_zrzuty/`)
 
-## 6. Adres podglądu gałęzi z Netlify
+Nowe i zaktualizowane zrzuty po poprawkach:
+- `zlecenia_zrzuty/main-390.png` (widoczny nagłówek bez wiszącego "za" oraz dolny pasek z przyciskami `"Zadzwoń"` i `"Umów rozmowę"`)
+- `zlecenia_zrzuty/rozmowa-390.png` (pominięty 31.12, dni `Jutro / śr. 30.12`, `Poniedziałek / 04.01`, `Wtorek / 05.01` + widoczny przycisk `"Napisz do mnie na WhatsAppie"`)
+- `zlecenia_zrzuty/rozmowa-1440.png` (jw. w widoku desktopowym)
+- `zlecenia_zrzuty/warunki-test-390.png` (tymczasowy test pełnego Markdowna: `##`, `###`, zagnieżdżone listy `1.`, pogrubienia, podkreślone linki, cytat `>`, tabela z przewijaniem poziomym)
+- `zlecenia_zrzuty/warunki-test-1440.png` (jw. w widoku desktopowym)
+- `zlecenia_zrzuty/polityka-390.png` (widoczna data `29.12.2026` i nowa sekcja `"Zapis i płatność za usługę Zlecenia z Google"`)
 
-Brak statusu podglądu z Netlify w GitHub Checks w momencie wygenerowania raportu (jeśli Netlify ma włączone branch deploys dla gałęzi `zlecenia-z-google`, adres pojawi się w panelu Netlify pod prefiksem `zlecenia-z-google--<nazwa-strony>.netlify.app`).
+Dodatkowo odświeżono pozostałe zrzuty (`main-1440.png`, `start-390.png`, `start-1440.png`, `warunki-390.png`, `warunki-1440.png`) oraz zachowano wcześniejsze zrzuty stron niezmienianych (`film-*`, `dziekuje-*`, `umowione-*`).

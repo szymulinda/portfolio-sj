@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useState } from "react";
 import {
   STRIPE_URL,
   TERMS_VERSION,
@@ -55,10 +55,22 @@ export function ZleceniaStartForm({ termsReady }: ZleceniaStartFormProps) {
   const [zgodaWarunki, setZgodaWarunki] = useState(false);
   const [zgodaWhatsapp, setZgodaWhatsapp] = useState(false);
   const [botField, setBotField] = useState("");
-  const [refId] = useState(() => generateRefId(10));
+  const [refId, setRefId] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) {
+        setRefId(generateRefId(10));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function validate(): boolean {
     const next: FormErrors = {};
@@ -87,7 +99,7 @@ export function ZleceniaStartForm({ termsReady }: ZleceniaStartFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isBlocked || submitting) return;
+    if (isBlocked || submitting || !refId) return;
 
     setSubmitError("");
     if (!validate()) return;
@@ -401,7 +413,7 @@ export function ZleceniaStartForm({ termsReady }: ZleceniaStartFormProps) {
         ) : (
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !refId}
             className="cta cta-pulse"
             style={{ width: "100%" }}
           >

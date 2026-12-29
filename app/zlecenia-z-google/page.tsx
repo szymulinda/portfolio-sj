@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PHONE, STEPS, ZLECENIA_COPY } from "@/lib/zlecenia-config";
+import {
+  PHONE,
+  PHONE_DISPLAY,
+  STEPS,
+  ZLECENIA_COPY,
+} from "@/lib/zlecenia-config";
 import { ZleceniaLogo } from "@/components/zlecenia/ZleceniaLogo";
 import { ZleceniaFooter } from "@/components/zlecenia/ZleceniaFooter";
 import { ZleceniaReviews } from "@/components/zlecenia/ZleceniaReviews";
@@ -439,7 +444,12 @@ export default function ZleceniaMainPage() {
       {/* Sticky mobile bar (<= 700px) */}
       <div className="zlecenia-mobile-bar">
         {hasPhone ? (
-          <a href={`tel:${PHONE}`} className="zlecenia-mobile-bar__call">
+          <a
+            href={`tel:${PHONE}`}
+            className="zlecenia-mobile-bar__call"
+            aria-label={`${m.mobileCall} ${PHONE_DISPLAY}`}
+            title={PHONE_DISPLAY}
+          >
             <PhoneIcon size={20} />
             <span>{m.mobileCall}</span>
           </a>
