@@ -1,5 +1,5 @@
 export const polityka = {
-  updated: "9.12.2026",
+  updated: "29.12.2026",
   sections: [
     {
       heading: "1. Administrator danych",
@@ -50,6 +50,17 @@ export const polityka = {
         "Odbiorcami danych są Meta Platforms Ireland Limited (dostawca formularza), dostawcy arkusza i poczty, z których korzystam.",
         "Twoje dane przechowuję do 12 miesięcy od ostatniego kontaktu, jeśli nie dojdzie do współpracy; w razie współpracy - przez okres umowy i obowiązków prawnych.",
         "Przysługuje Ci prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu oraz cofnięcia zgody w dowolnym momencie poprzez e-mail na kontakt@szymonjurkun.pl. Masz także prawo do wniesienia skargi do Prezesa UODO. Twoje dane nie podlegają profilowaniu ani automatycznemu podejmowaniu decyzji.",
+      ],
+    },
+    {
+      id: "zlecenia-z-google",
+      heading: "Zapis i płatność za usługę Zlecenia z Google",
+      paragraphs: [
+        "Przy zapisie na stronie szymonjurkun.pl/zlecenia-z-google/start zbieram: imię, nazwisko, nazwę firmy, telefon, e-mail, informację o akceptacji Warunków usługi i ich wersję, zgodę na powiadomienia na WhatsAppie oraz czas zapisu. Przy umawianiu rozmowy na stronie szymonjurkun.pl/zlecenia-z-google/rozmowa zbieram imię, telefon i wybrany termin.",
+        "Dane przetwarzam, żeby umówić rozmowę, zawrzeć i wykonać umowę (art. 6 ust. 1 lit. b RODO). Powiadomienia na WhatsAppie wysyłam na podstawie zgody (art. 6 ust. 1 lit. a RODO), którą możesz cofnąć w każdej chwili, pisząc na kontakt@szymonjurkun.pl.",
+        "Płatności obsługuje Stripe Payments Europe Limited (Irlandia). Dane karty albo BLIK podajesz bezpośrednio na stronie Stripe i nie mam do nich dostępu. Stripe przekazuje mi imię, e-mail, kwotę i status płatności.",
+        "Odbiorcami danych są: Netlify (formularze na stronie), Stripe (płatności), Meta Platforms Ireland Limited (wiadomości WhatsApp), Cloudflare (panel usługi) oraz HubSpot i Make (lista klientów i kontakt).",
+        "Dane klientów przechowuję przez czas trwania usługi, a potem do upływu okresu przedawnienia roszczeń i tak długo, jak wymagają tego przepisy podatkowe. Dane z formularza rozmowy, po której nie doszło do współpracy, przechowuję do 12 miesięcy od ostatniego kontaktu.",
       ],
     },
     {
