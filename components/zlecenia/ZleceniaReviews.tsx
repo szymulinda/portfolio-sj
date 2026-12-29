@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { REVIEWS, ZLECENIA_COPY } from "@/lib/zlecenia-config";
-import { hasGoogleReviewLogo } from "@/lib/zlecenia-terms";
+import { getGoogleReviewLogoSrc } from "@/lib/zlecenia-terms";
 import { StarIcon } from "@/components/zlecenia/ZleceniaIcons";
 
 export function ZleceniaReviews() {
-  const showGoogleSvg = hasGoogleReviewLogo();
+  const googleLogoSrc = getGoogleReviewLogoSrc();
 
   return (
     <div className="zlecenia-reviews">
@@ -49,13 +49,13 @@ export function ZleceniaReviews() {
               </div>
             </div>
 
-            {showGoogleSvg ? (
+            {googleLogoSrc ? (
               <Image
-                src="/zlecenia/google.svg"
+                src={googleLogoSrc}
                 alt="Google"
                 width={72}
                 height={26}
-                unoptimized
+                unoptimized={googleLogoSrc.endsWith(".svg")}
                 style={{ width: "72px", height: "26px", objectFit: "contain" }}
               />
             ) : (
