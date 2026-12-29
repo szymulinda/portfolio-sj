@@ -22,6 +22,7 @@ Wersja 2027-01-v1. Obowiązują od 4 stycznia 2027 r.
 2. Opłata obejmuje do 300 SMS-ów miesięcznie. Gdy zbliża się limit, informuję Klienta i ustalamy dalej, zanim wysyłka się zatrzyma.
 3. Usługa nie obejmuje: reklam płatnych i ich budżetu, sesji zdjęciowych, tekstów prawnych na stronę Klienta poza wzorem klauzuli pod formularz, opłat operatora Klienta za przekierowanie połączeń ani opłaty za domenę.
 4. Nie gwarantuję konkretnej pozycji w Google ani liczby telefonów i zapytań. Pokazuję liczby w podsumowaniach i raportach.
+5. Wyłączność: w czasie trwania usługi nie świadczę jej innej firmie z tej samej głównej branży (ustalonej na rozmowie wdrożeniowej, np. dachy, łazienki, elewacje) w tej samej miejscowości, wskazanej na rozmowie wdrożeniowej. Wyłączność kończy się z dniem zakończenia usługi.
 
 ## § 3. Start
 
