@@ -41,7 +41,7 @@ export default function ZleceniaFilmPage() {
 
         <h1
           style={{
-            fontSize: "clamp(28px, 4.4vw, 56px)",
+            fontSize: "clamp(28px, 3.6vw, 46px)",
             fontWeight: 800,
             lineHeight: 1.1,
             marginTop: "22px",
@@ -51,17 +51,17 @@ export default function ZleceniaFilmPage() {
           <span
             style={{
               display: "block",
-              marginTop: "8px",
+              marginTop: "6px",
               fontStyle: "italic",
               color: "#E8500E",
-              fontSize: "1.15em",
+              fontSize: "1em",
             }}
           >
             {f.h1Accent}
           </span>
         </h1>
 
-        <div style={{ marginTop: "30px" }}>
+        <div style={{ marginTop: "26px", maxWidth: "640px", marginLeft: "auto", marginRight: "auto" }}>
           <ZleceniaVideo variant="film" strona="/zlecenia-z-google/film" />
         </div>
 

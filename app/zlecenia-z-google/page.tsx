@@ -56,21 +56,21 @@ export default function ZleceniaMainPage() {
         {/* HERO */}
         <section
           className="zlecenia-hero-dots"
-          style={{ padding: "44px 20px 64px" }}
+          style={{ padding: "32px 20px 56px" }}
         >
           <div
             style={{
-              maxWidth: "860px",
+              maxWidth: "1000px",
               margin: "0 auto",
               textAlign: "center",
             }}
           >
             <h1
               style={{
-                fontSize: "clamp(28px, 4.4vw, 54px)",
+                fontSize: "clamp(28px, 3.4vw, 44px)",
                 fontWeight: 800,
                 lineHeight: 1.12,
-                maxWidth: "820px",
+                maxWidth: "980px",
                 margin: "0 auto",
               }}
             >
@@ -78,17 +78,17 @@ export default function ZleceniaMainPage() {
               <span
                 style={{
                   display: "block",
-                  marginTop: "10px",
+                  marginTop: "6px",
                   fontStyle: "italic",
                   color: "#E8500E",
-                  fontSize: "1.15em",
+                  fontSize: "1em",
                 }}
               >
                 {m.h1Accent}
               </span>
             </h1>
 
-            <div style={{ marginTop: "32px" }}>
+            <div style={{ marginTop: "28px", maxWidth: "640px", marginLeft: "auto", marginRight: "auto" }}>
               <ZleceniaVideo variant="main" strona="/zlecenia-z-google" />
             </div>
 
