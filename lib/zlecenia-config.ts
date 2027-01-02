@@ -8,7 +8,7 @@ export const VIDEO_URL_VERTICAL = "";
 export const VIDEO_POSTER = "/szymon-portret.webp";
 export const SLOTS_URL = "";
 export const BOOKING_FALLBACK_URL = "";
-export const TERMS_VERSION = "2027-01-v1";
+export const TERMS_VERSION = "2027-01-v2";
 export const SHOW_PANEL_FEATURES = true;
 
 export const BLOCKED_DATES: readonly string[] = [
@@ -82,6 +82,7 @@ export const FEATURES: readonly ZleceniaFeature[] = [
   { text: "Przypomnienie dla klienta po wysłanej wycenie", panel: true },
   { text: "Prośba o opinię jednym kliknięciem po zleceniu" },
   { text: "Zmiany na stronie, kiedy potrzebujesz" },
+  { text: "Domena na Ciebie, pierwszy rok w cenie" },
   { text: "Co tydzień podsumowanie na WhatsAppie" },
   { text: "Raport co miesiąc: telefony z wizytówki, zapytania, skąd przyszły" },
 ];
@@ -96,8 +97,8 @@ export const STEPS: readonly ZleceniaStep[] = [
   {
     n: 2,
     title: "Ustawiam system",
-    time: "ok. 7 dni",
-    text: "Stronę, wizytówkę i wiadomości. Ty odpowiadasz na kilka pytań i podsyłasz zdjęcia z realizacji.",
+    time: "7 dni roboczych",
+    text: "Stronę, wizytówkę i wiadomości. Twoja praca: jedna rozmowa (30 minut) i zdjęcia z realizacji na WhatsApp.",
   },
   {
     n: 3,
@@ -110,7 +111,7 @@ export const STEPS: readonly ZleceniaStep[] = [
 export const START_STEPS: readonly ZleceniaStartStep[] = [
   { n: 1, title: "Zapis", time: "2 minuty" },
   { n: 2, title: "Rozmowa wdrożeniowa", time: "30 minut" },
-  { n: 3, title: "Działa", time: "ok. 7 dni" },
+  { n: 3, title: "Działa", time: "7 dni roboczych" },
 ];
 
 export const FAQ: readonly ZleceniaFaqItem[] = [
@@ -132,7 +133,7 @@ export const FAQ: readonly ZleceniaFaqItem[] = [
   {
     question: "Miałem już agencję i nic z tego nie było.",
     answer:
-      "Dlatego nie ma umowy na rok, a za pierwszy miesiąc oddaję pieniądze, jeśli uznasz, że to nie dla Ciebie. Co tydzień widzisz liczby, a nie obietnice.",
+      "Dlatego nie ma umowy na rok i jestem z Tobą na lata, nie na próbę. Na starcie spisujemy z Twojej wizytówki, ile osób dzwoniło i klikało z Google przez ostatnie pół roku. Jeśli po 90 dniach nie będzie ich więcej, pracuję dalej za darmo, aż będzie (warunki w § 6a Warunków usługi). Co tydzień widzisz liczby, a nie obietnice.",
   },
   {
     question: "Czy muszę zmieniać numer telefonu?",
@@ -204,7 +205,7 @@ export const ZLECENIA_COPY = {
   main: {
     headerCta: "Umów rozmowę",
     h1Before:
-      "Więcej zleceń z Google dla firm budowlanych: strona, wizytówka i opinie\u00A0za",
+      "Stałe zlecenia z Google dla firm budowlanych: strona, wizytówka i opinie\u00A0za",
     h1Accent: `${PRICE} zł miesięcznie 👇`,
     unmuteLabel: "Kliknij, żeby włączyć dźwięk",
     step1Prefix: "Krok 1:",
@@ -228,7 +229,7 @@ export const ZLECENIA_COPY = {
     mobileBook: "Umów rozmowę",
   },
   film: {
-    h1Before: "Więcej zleceń z Google dla Twojej firmy budowlanej\u00A0za",
+    h1Before: "Stałe zlecenia z Google dla Twojej firmy budowlanej\u00A0za",
     h1Accent: `${PRICE} zł miesięcznie 👇`,
     badgeName: "Szymon Jurkun",
     badgeRole: "strony i systemy dla firm budowlanych",
